@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { starPoints } from "../lib/star";
 
 // Loading screen. A sticker trail follows the pointer, and a flip counter runs
 // 0 to 100 in the bottom right. Each digit flips on its own clock, so the
@@ -42,15 +43,38 @@ if (el && trailEl && countEl) {
       sessionStorage.setItem(SEEN_KEY, "1");
     } catch {}
     document.documentElement.classList.remove("is-loading");
-    gsap.to(el, {
-      autoAlpha: 0,
-      duration: reduceMotion ? 0.2 : 0.5,
-      ease: "power1.out",
-      onComplete: () => {
-        el.hidden = true;
-        trailEl.replaceChildren();
-      },
-    });
+
+    const hideLoader = () => {
+      el.hidden = true;
+      trailEl.replaceChildren();
+    };
+
+    if (reduceMotion) {
+      gsap.to(el, { autoAlpha: 0, duration: 0.2, onComplete: hideLoader });
+      return;
+    }
+
+    // The loader ends with a pink star that inflates and fills the screen. The
+    // hero behind it is the same pink, so the star hands over to the hero.
+    const burst = document.createElement("div");
+    burst.className = "star-burst";
+    burst.setAttribute("aria-hidden", "true");
+    burst.innerHTML = `<svg viewBox="0 0 100 100"><polygon points="${starPoints(50, 50, 48)}" fill="#ea5a8b" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+    document.body.appendChild(burst);
+    const size = 240;
+    const far = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
+    const fillScale = (far / (0.48 * size * 0.4)) * 1.15;
+    gsap.set(burst, { xPercent: -50, yPercent: -50, scale: 0 });
+    gsap
+      .timeline({
+        onComplete: () => {
+          burst.remove();
+          hideLoader();
+        },
+      })
+      .to(burst, { scale: 1, duration: 0.45, ease: "back.out(1.6)" })
+      .to(el, { autoAlpha: 0, duration: 0.3, ease: "none" }, "<+0.2")
+      .to(burst, { scale: fillScale, duration: 0.9, ease: "power3.in" }, "+=0.15");
   };
 
   if (seen) {

@@ -63,6 +63,8 @@ if (hero && mask && star) {
       // The white star fades out as it passes the viewport edge, leaving the window.
       const fade = Math.min(1, Math.max(0, (p - 0.03) / 0.3));
       gsap.set(star, { scale: k, opacity: 1 - fade });
+      // Once the hole is open the hero is see-through: let clicks reach what's behind.
+      hero.style.pointerEvents = p > 0.98 ? "none" : "";
     };
 
     measure();

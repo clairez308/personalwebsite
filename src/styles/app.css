@@ -431,3 +431,40 @@ astro-island {
 .thread-label {
   display: none;
 }
+
+/* ---------- Cursor trail: flower stamps ---------- */
+.flower-stamp {
+  position: fixed;
+  z-index: 9000;
+  margin: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--spin, 0deg));
+  animation: flower-fade 1.1s ease-out forwards;
+}
+.flower-stamp svg {
+  display: block;
+  overflow: visible;
+}
+@keyframes flower-fade {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--spin, 0deg)) scale(0.2); }
+  15% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--spin, 0deg)) scale(1.1); }
+  60% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--spin, 0deg)) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--spin, 0deg)) scale(0.7); }
+}
+
+/* ---------- Loader: the star that hands over to the hero ---------- */
+.star-burst {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  z-index: 10001;
+  pointer-events: none;
+}
+.star-burst svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
