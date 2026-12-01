@@ -18,19 +18,42 @@ if (root) {
   const closeBtn = overlay?.querySelector<HTMLButtonElement>("[data-close]");
   const books = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-book]"));
 
-  // 1. Scroll: the shelf pushes out to the right while the section is pinned.
-  if (track && !reduceMotion) {
-    gsap.to(track, {
-      x: () => window.innerWidth * 1.15,
-      ease: "none",
-      scrollTrigger: {
-        trigger: root,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    });
+  // 1. Scroll: the books leave to the left while the experiences panel comes in
+  // from the right. Both run on the same scroll range.
+  const panel = root.querySelector<HTMLElement>("[data-exp-panel]");
+  if (reduceMotion) {
+    root.classList.add("is-static");
+  } else {
+    if (track) {
+      gsap.to(track, {
+        x: () => -window.innerWidth * 1.1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+    if (panel) {
+      gsap.fromTo(
+        panel,
+        { xPercent: 100 },
+        {
+          xPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }
   }
 
   // 2. Open and close.

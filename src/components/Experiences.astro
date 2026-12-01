@@ -1,34 +1,307 @@
 ---
 import { getCollection } from "astro:content";
-import ExperienceBoard, { type Experience } from "./ExperienceBoard.tsx";
-import "../styles/experiences.css";
 
-// Order as written in experiences.yaml (current and incoming roles first in each group).
+// Experiences as a product-style grid, in the spirit of the shop reference: a
+// bordered grid of cards. Each card shows the organisation's logo as its
+// image, and flips over to a short line about the role. The tabs filter the
+// grid between Featured (the default) and All. This panel slides in from the
+// right as the bookshelf leaves (see Bookshelf.astro).
 const entries = await getCollection("experiences");
-const items: Experience[] = entries.map((entry) => ({
-  id: entry.id,
-  org: entry.data.org,
-  role: entry.data.role,
-  dates: entry.data.dates,
-  category: entry.data.category,
-  summary: entry.data.summary,
-  bullets: entry.data.bullets,
-  logo: entry.data.logo,
-  image: entry.data.image,
-  url: entry.data.url,
-  current: entry.data.current,
-  incoming: entry.data.incoming,
-}));
+
+const tintFor = (category: string) =>
+  category === "work" ? "#f2b233" : category === "leadership" ? "#ea5a8b" : "#9aa67a";
+const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
+  e.incoming ? "incoming" : e.current ? "now" : "";
 ---
 
-<section id="experience" class="experience scroll-mt-8 px-4 py-20 md:px-8">
-  <div class="mx-auto max-w-[1080px]">
-    <h2 class="font-display mt-2 text-4xl md:text-5xl">What's running underneath</h2>
-    <p class="mt-3 max-w-prose text-ink-soft">Work, leadership and community roles. Pick a card to open the letter.</p>
+<section class="exp-panel" data-exp-panel aria-labelledby="exp-title">
+  <div class="exp-inner">
+    <header class="exp-head">
+      <p class="exp-kicker">experience · 2022–2027</p>
+      <h2 id="exp-title" class="exp-title">Places I've <em>been</em></h2>
+      <p class="exp-lede">Work, leadership and community roles. Hover or tap a card to flip it.</p>
+    </header>
 
-    <div class="mt-10">
-      <!-- Without JavaScript the full list still renders here; the island takes over after hydration. -->
-      <ExperienceBoard entries={items} client:visible />
+    <div class="exp-tabs" role="tablist" aria-label="Filter experiences">
+      <button type="button" role="tab" class="exp-tab is-on" aria-selected="true" data-filter="featured">Featured</button>
+      <button type="button" role="tab" class="exp-tab" aria-selected="false" data-filter="all">All</button>
     </div>
+
+    <ul class="exp-grid">
+      {
+        entries.map((entry) => {
+          const e = entry.data;
+          const badge = badgeFor(e);
+          return (
+            <li class="exp-cell" data-featured={e.featured ? "true" : "false"} hidden={!e.featured}>
+              <button type="button" class="exp-card" aria-pressed="false">
+                <span class="exp-flip">
+                  <span class="exp-face exp-front">
+                    <span class="exp-img" style={`--tint:${tintFor(e.category)}`}>
+                      <img src={e.logo} alt="" loading="lazy" decoding="async" />
+                      {badge && <span class="exp-badge">{badge}</span>}
+                    </span>
+                    <span class="exp-row">
+                      <span class="exp-name">{e.role}</span>
+                      <span class="exp-dates">{e.dates}</span>
+                    </span>
+                    <span class="exp-org">{e.org}</span>
+                    <span class="exp-tags">
+                      <span class="exp-tag">{e.category}</span>
+                      {e.featured && <span class="exp-tag">featured</span>}
+                    </span>
+                  </span>
+                  <span class="exp-face exp-back" aria-hidden="true">
+                    <span class="exp-back-org">{e.org}</span>
+                    <span class="exp-back-text">{e.summary}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
   </div>
 </section>
+
+<style>
+  .exp-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+    will-change: transform;
+  }
+  .exp-panel::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(43, 36, 32, 0.12) 1px, transparent 1.4px);
+    background-size: 10px 10px;
+    pointer-events: none;
+  }
+  .exp-inner {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .exp-kicker {
+    display: inline-block;
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    transform: rotate(-1deg);
+  }
+  .exp-title {
+    margin: 0.6rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+    line-height: 0.92;
+    text-shadow: 5px 5px 0 var(--butter);
+  }
+  .exp-title em {
+    font-style: italic;
+  }
+  .exp-lede {
+    margin: 0.8rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  /* Filter tabs, styled as folder tabs. */
+  .exp-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+  }
+  .exp-tab {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    padding: 0.55rem 1.3rem 0.45rem;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .exp-tab.is-on {
+    background: var(--pink, #ea5a8b);
+    color: var(--paper);
+  }
+  .exp-tab:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Bordered grid, like a product shelf. */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+  }
+  .exp-cell {
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 1.2rem;
+  }
+  .exp-cell[hidden] {
+    display: none;
+  }
+  .exp-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    perspective: 1100px;
+  }
+  .exp-card:focus-visible {
+    outline: 3px solid var(--pink, #ea5a8b);
+    outline-offset: 4px;
+  }
+  .exp-flip {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .exp-card[aria-pressed="true"] .exp-flip {
+    transform: rotateY(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .exp-card:hover .exp-flip {
+      transform: rotateY(180deg);
+    }
+  }
+  .exp-face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .exp-back {
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1.2rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+  }
+  .exp-back-org {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--butter);
+  }
+  .exp-back-text {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* Front: image box with the logo, a badge, then name, dates and org. */
+  .exp-img {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: var(--tint);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+    overflow: hidden;
+  }
+  .exp-img img {
+    width: 58%;
+    height: auto;
+    max-height: 60%;
+    object-fit: contain;
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 0.6rem;
+  }
+  .exp-badge {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .exp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  .exp-name {
+    font-family: var(--font-body, Inter, sans-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  .exp-dates {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  .exp-org {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
+  }
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .exp-tag {
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 1023px) {
+    .exp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .exp-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .exp-panel {
+      padding-top: 5.5rem;
+    }
+  }
+</style>

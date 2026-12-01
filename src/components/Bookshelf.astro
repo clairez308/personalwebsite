@@ -1,32 +1,29 @@
 ---
 import { getReleases } from "../lib/releases";
+import Experiences from "./Experiences.astro";
 
-// The projects, as a virtual bookshelf. Each project is a book: the spine
-// shows its version and title, and the cover shows the year in big numerals.
-// Hover turns the book to its cover. Click opens it (bulleted notes on a
-// ripped page, see bookshelf.ts). Scroll slides the shelf off to the right.
+// The projects, as a virtual bookshelf of VHS-style cases. Every book is the
+// same size. Hover widens a book to show its cover, and its neighbours move
+// aside to make room. Click opens it (see bookshelf.ts). On scroll the shelf
+// slides off to the left and the experiences panel slides in from the right.
 const releases = [...(await getReleases())].reverse();
 
+// VHS case colours from the reference: oxblood, black, blue, cream, green.
 const palette = [
-  { bg: "#ea5a8b", fg: "#2b2420" },
-  { bg: "#fff8f0", fg: "#2b2420" },
-  { bg: "#2b2420", fg: "#fff8f0" },
-  { bg: "#2f5fd0", fg: "#fff8f0" },
-  { bg: "#e2483d", fg: "#fff8f0" },
-  { bg: "#9aa67a", fg: "#2b2420" },
-  { bg: "#f5d867", fg: "#2b2420" },
-  { bg: "#b98b5e", fg: "#fff8f0" },
+  { bg: "#7d1d24", fg: "#f1e7cf" },
+  { bg: "#151515", fg: "#f1e7cf" },
+  { bg: "#1d4a9c", fg: "#f1e7cf" },
+  { bg: "#e6dcc4", fg: "#1a1a1a" },
+  { bg: "#1b5a3b", fg: "#f1e7cf" },
 ];
 
 const books = releases.map((r, i) => {
   const colour = palette[i % palette.length];
-  const h = 236 + ((i * 37) % 4) * 14;
   const year = String(r.date.getFullYear());
   if (r.isFlagship) {
     const atlas = r.caseStudy!.data;
     return {
       ...colour,
-      h,
       version: r.version,
       title: r.title,
       year,
@@ -40,7 +37,6 @@ const books = releases.map((r, i) => {
   const d = r.project!.data;
   return {
     ...colour,
-    h,
     version: r.version,
     title: d.title,
     year,
@@ -53,7 +49,7 @@ const books = releases.map((r, i) => {
 });
 ---
 
-<section id="work" class="bookshelf scroll-mt-8" data-bookshelf>
+<section class="bookshelf" data-bookshelf>
   <div class="shelf-pin">
     <header class="shelf-head">
       <p class="shelf-kicker">projects · 2025–2026</p>
@@ -68,19 +64,22 @@ const books = releases.map((r, i) => {
               type="button"
               class="book"
               data-book={i}
-              style={`--spine:${b.bg};--fg:${b.fg};--h:${b.h}px`}
+              style={`--spine:${b.bg};--fg:${b.fg}`}
               aria-label={`${b.title}, ${b.year}. Open`}
             >
               <span class="book-box">
                 <span class="face spine" aria-hidden="true">
                   <span class="spine-ver">{b.version}</span>
                   <span class="spine-title">{b.title}</span>
-                  <span class="spine-year">{b.year}</span>
+                  <span class="spine-label">VHS</span>
                 </span>
                 <span class="face cover" aria-hidden="true">
                   <img src={b.image} alt="" loading="lazy" decoding="async" />
                   <span class="cover-year">{b.year}</span>
-                  <span class="cover-band">{b.title}</span>
+                  <span class="cover-band">
+                    <span>{b.title}</span>
+                    <span class="cover-vhs">VHS</span>
+                  </span>
                 </span>
               </span>
             </button>
@@ -90,8 +89,13 @@ const books = releases.map((r, i) => {
       </div>
     </div>
 
-    <p class="shelf-hint font-hand">hover a spine · click to open</p>
+    <p class="shelf-hint font-hand">hover a case · click to open · scroll to keep going</p>
+
+    <Experiences />
   </div>
+
+  <!-- Scroll anchor for the nav's "experience" link: the point where the shelf has fully left. -->
+  <div id="experience" class="exp-anchor" aria-hidden="true"></div>
 
   {
     books.map((b, i) => (
@@ -131,8 +135,9 @@ const books = releases.map((r, i) => {
 
 <style>
   .bookshelf {
-    --D: 64px; /* spine depth */
-    --W: 230px; /* cover width */
+    --D: 64px; /* spine depth: every book's spine is this wide */
+    --W: 230px; /* cover width, reached on hover */
+    --H: min(340px, 44vh); /* every book is this tall */
     position: relative;
     height: 200vh;
     background: var(--paper);
@@ -191,7 +196,7 @@ const books = releases.map((r, i) => {
     left: 0;
     right: 0;
     bottom: 11vh;
-    height: 46vh;
+    height: var(--H);
   }
   .shelf-track {
     position: absolute;
@@ -201,7 +206,7 @@ const books = releases.map((r, i) => {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 22px;
+    gap: 18px;
     will-change: transform;
   }
   .shelf-plank {
@@ -214,26 +219,28 @@ const books = releases.map((r, i) => {
     box-shadow: 0 -6px 0 var(--pink);
   }
 
-  /* One book: a slot the width of the spine. The box inside turns in 3D. */
+  /* One book. The slot is the spine's width at rest and the cover's width on
+     hover, so the neighbours slide apart instead of being covered. */
   .book {
     position: relative;
     flex: none;
     width: var(--D);
-    height: var(--h);
+    height: var(--H);
     perspective: 1200px;
     background: none;
     border: 0;
     padding: 0;
     cursor: pointer;
-    transition: opacity 0.4s ease;
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+  }
+  .book:hover,
+  .book:focus-visible {
+    width: var(--W);
+    z-index: 5;
   }
   .book:focus-visible {
     outline: 3px solid var(--pink);
     outline-offset: 6px;
-  }
-  .book:hover,
-  .book:focus-visible {
-    z-index: 5;
   }
   .book-box {
     position: absolute;
@@ -243,18 +250,18 @@ const books = releases.map((r, i) => {
     height: 0;
     transform-style: preserve-3d;
     transform: rotateY(90deg);
-    transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .book:hover .book-box,
   .book:focus-visible .book-box {
-    transform: translateY(-10px) rotateY(0deg);
+    transform: rotateY(0deg);
   }
   .face {
     position: absolute;
     left: 50%;
     top: 50%;
-    height: var(--h);
-    margin-top: calc(var(--h) / -2);
+    height: var(--H);
+    margin-top: calc(var(--H) / -2);
     overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -264,21 +271,22 @@ const books = releases.map((r, i) => {
     margin-left: calc(var(--D) / -2);
     background: var(--spine);
     color: var(--fg);
-    border-top: 6px solid var(--ink);
-    border-bottom: 6px solid var(--ink);
+    border-top: 8px solid #0d0d0d;
+    border-bottom: 8px solid #0d0d0d;
     transform: rotateY(-90deg) translateZ(calc(var(--W) / 2));
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 0.7rem 0 0.9rem;
+    padding: 0.8rem 0 0.9rem;
   }
   .face.cover {
     width: var(--W);
     margin-left: calc(var(--W) / -2);
     background: var(--ink);
     transform: translateZ(calc(var(--D) / 2));
-    box-shadow: 8px 10px 0 rgba(43, 36, 32, 0.25);
+    border: 3px solid #0d0d0d;
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.28);
   }
   .spine-ver {
     font-family: var(--font-mono);
@@ -290,48 +298,53 @@ const books = releases.map((r, i) => {
     transform: rotate(180deg);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     line-height: 1;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-height: calc(var(--h) - 130px);
+    max-height: calc(var(--H) - 150px);
   }
-  .spine-year {
+  .spine-label {
+    border: 2px solid currentColor;
+    padding: 0.15rem 0.3rem;
     font-family: var(--font-mono);
+    font-size: 0.7rem;
     font-weight: 700;
-    font-size: 0.8rem;
+    letter-spacing: 0.1em;
   }
+  /* The cover image fills the cover exactly, cropped to its size. */
   .face.cover img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.05) saturate(1.1);
+    object-position: center;
+    filter: contrast(1.05) saturate(1.05);
   }
   .face.cover::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(43, 36, 32, 0.25) 1px, transparent 1.4px);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1px, transparent 1.4px);
     background-size: 7px 7px;
     mix-blend-mode: multiply;
     pointer-events: none;
   }
   .cover-year {
     position: absolute;
-    left: 0.9rem;
-    top: 0.5rem;
+    left: 0.8rem;
+    top: 0.6rem;
     z-index: 1;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(3.4rem, 5vw, 4.6rem);
+    font-size: 3.6rem;
     line-height: 0.9;
     color: var(--paper);
-    text-shadow: 4px 4px 0 var(--ink);
+    text-shadow: 4px 4px 0 #0d0d0d;
   }
   .cover-band {
     position: absolute;
@@ -339,20 +352,30 @@ const books = releases.map((r, i) => {
     right: 0;
     bottom: 0;
     z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     background: var(--spine);
     color: var(--fg);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 0.55rem 0.8rem;
-    white-space: nowrap;
+    padding: 0.55rem 0.7rem;
+  }
+  .cover-band span:first-child {
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cover-vhs {
+    flex: none;
+    border: 2px solid currentColor;
+    padding: 0.1rem 0.3rem;
   }
 
-  /* Opening a book: the others step back. */
   .shelf-track.has-open .book:not(.is-active) {
     opacity: 0.12;
   }
@@ -361,12 +384,22 @@ const books = releases.map((r, i) => {
     position: absolute;
     left: clamp(1.25rem, 4vw, 3rem);
     bottom: 3.5vh;
+    z-index: 2;
     margin: 0;
     color: var(--ink-soft);
     font-size: 1.2rem;
   }
 
-  /* The open book: a spread with a ripped note sliding out of the right page. */
+  /* The scroll anchor sits where the shelf has fully left. */
+  .exp-anchor {
+    position: absolute;
+    left: 0;
+    top: calc(100% - 100vh);
+    width: 1px;
+    height: 1px;
+  }
+
+  /* Open book: a spread with a ripped note sliding out of the right page. */
   .book-open {
     position: fixed;
     inset: 0;
@@ -422,10 +455,14 @@ const books = releases.map((r, i) => {
   .page-left {
     border-right: 2px solid var(--ink);
   }
+  /* The image fills the whole left page. */
   .page-left img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     filter: contrast(1.05) saturate(1.1);
   }
   .page-left::after {
@@ -466,7 +503,6 @@ const books = releases.map((r, i) => {
   .book-open.is-on .rip-wrap {
     transform: translateY(0) rotate(-1deg);
   }
-  /* Ragged top and bottom edges. */
   .rip {
     padding: 2.2rem 1.8rem 2.6rem;
     background: #fff8f0;
@@ -532,10 +568,30 @@ const books = releases.map((r, i) => {
     box-shadow: 3px 3px 0 var(--ink);
   }
 
+  /* Reduced motion: no pinning, the panel simply follows the shelf. */
+  .bookshelf.is-static {
+    height: auto;
+  }
+  .bookshelf.is-static :global(.exp-panel) {
+    position: relative;
+    min-height: 100vh;
+  }
+  .bookshelf.is-static .shelf-pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .bookshelf.is-static .shelf-scene {
+    position: relative;
+    bottom: auto;
+    margin: 4rem 0 2rem;
+  }
+
   @media (max-width: 767px) {
     .bookshelf {
-      --D: 38px;
+      --D: 40px;
       --W: 170px;
+      --H: 290px;
     }
     .shelf-track {
       gap: 8px;

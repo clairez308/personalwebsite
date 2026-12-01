@@ -7,6 +7,7 @@
   org: "Arc'teryx"
   role: "Associate Project Specialist Co-op"
   dates: "2027.01–2027.08"
+  featured: true
   category: work
   summary: "Incoming Associate Project Specialist on OmniChannel Platforms."
   bullets: []
@@ -17,6 +18,7 @@
   org: "CIBC"
   role: "Business Systems Analyst"
   dates: "2026.01–2026.08"
+  featured: true
   category: work
   summary: "Validated SRRs and PCRs with DXC Cloud Networks, and reviewed vendor contracts and T&Cs for vendor management and risk mitigation. Also built a Power BI dashboard from scratch to make sense of years of contractual data."
   bullets: []
@@ -26,6 +28,7 @@
   org: "UBC Product Management Club"
   role: "VP Events"
   dates: "2026.05–present"
+  featured: true
   category: leadership
   summary: "Spearheading 4 flagship events and launching 2 brand-new, smaller-scale ones for the largest product management club in Canada."
   bullets: []
@@ -48,6 +51,7 @@
   org: "UBC SUS"
   role: "AVP Communications"
   dates: "2025.06–2026.04"
+  featured: true
   category: leadership
   summary: "Owned communications portfolio management, including web development. Led organization of SUS's first-ever hackathon, Hack the Coast, with 183 hackers. It's a community that makes up over 25% of the faculty's 10,000 students but rarely gets events built for it."
   bullets: []

@@ -205,6 +205,8 @@ const experiences = defineCollection({
     url: z.url().optional(),
     current: z.boolean().optional(),
     incoming: z.boolean().optional(),
+    // Shown under the Featured filter (the default).
+    featured: z.boolean().default(false),
   }),
 });
 
