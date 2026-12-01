@@ -2,16 +2,7 @@
 // window. Keys are read from the document, so no input is needed.
 
 const WORD = "larp";
-const STICKERS = [
-  "/assets/graphics/star.svg",
-  "/assets/graphics/heart.svg",
-  "/assets/graphics/sun.svg",
-  "/assets/graphics/blossom.svg",
-  "/assets/graphics/tomato.svg",
-  "/assets/graphics/plane.svg",
-  "/assets/graphics/ticket.svg",
-  "/assets/graphics/coffee.svg",
-];
+const STICKERS: string[] = JSON.parse(document.getElementById("sticker-list")?.textContent ?? "[]");
 
 let typed = "";
 

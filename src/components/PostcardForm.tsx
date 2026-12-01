@@ -51,7 +51,7 @@ function StampArt({ kind }: { kind: Stamp }) {
       </svg>
     );
   }
-  const src = { tomato: "/assets/graphics/tomato.svg", snowboard: "/assets/graphics/snowboard.svg", paint: "/assets/graphics/paint-palette.svg" }[kind];
+  const src = { tomato: "/assets/stickers/sheet22-04.webp", snowboard: "/assets/stickers/sheet21-03.webp", paint: "/assets/stickers/sheet21-05.webp" }[kind];
   return <img src={src} alt="" />;
 }
 
@@ -137,9 +137,9 @@ export default function PostcardForm() {
         <div className="postcard-face postcard-front" aria-hidden={ready && flipped} inert={ready && flipped ? true : undefined}>
           <svg className="postcard-art" viewBox="0 0 400 260" role="img" aria-label="A postcard: Greetings from Vancouver, with mountains and the ocean">
             <rect width="400" height="260" fill="#f6e7c8" />
-            <image href="/assets/graphics/sun.svg" x="300" y="14" width="70" height="70" />
-            <image href="/assets/graphics/mountain.svg" x="40" y="90" width="200" height="200" />
-            <image href="/assets/graphics/wave.svg" x="0" y="170" width="400" height="90" preserveAspectRatio="none" />
+            <image href="/assets/stickers/sheet21-10.webp" x="300" y="14" width="70" height="70" />
+            <image href="/assets/stickers/sheet22-06.webp" x="40" y="90" width="200" height="200" />
+            <image href="/assets/stickers/sheet20-08.webp" x="0" y="170" width="400" height="90" preserveAspectRatio="none" />
             <text x="24" y="52" fontFamily="Caveat, cursive" fontSize="34" fill="#2b2420">
               Greetings from
             </text>

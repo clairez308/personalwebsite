@@ -1,14 +1,28 @@
 ---
 import { getCollection } from "astro:content";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 
-// The board: reflections and beyond-work, pinned to a corkboard. The film strip
-// sits to the left. Each click on "print" develops one polaroid and pins it on
-// top. Everything on the board can be dragged (corkboard.ts).
+// The board: reflections and beyond-work, pinned to a corkboard. A photo booth
+// sits on the left: "print" develops one photo at a time, which falls to the
+// tray. A printed photo is dragged out of the tray and pinned to the board.
+// Everything on the board can be dragged (corkboard.ts).
 const reflections = (await getCollection("reflections")).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
 const notes = reflections.slice(0, 4).map((r) => r.data.title);
 
+// The sticker, washi and pin cut-outs from the reference sheets.
+const assets = (dir: string) =>
+  readdirSync(join(process.cwd(), "public/assets", dir))
+    .filter((f) => f.endsWith(".webp"))
+    .sort()
+    .map((f) => `/assets/${dir}/${f}`);
+const stickerFiles = assets("stickers");
+const washiFiles = assets("washi");
+const pinFiles = assets("pins");
+
+// Every photo the booth can print.
 const printSources = [
   "/assets/hobbies/01-dance.jpg",
   "/assets/hobbies/02-yoga.jpg",
@@ -23,27 +37,28 @@ const printSources = [
   "/assets/field-notes/youcode-2026.jpg",
 ];
 
-// Photos already pinned: [src, caption, x (%), y (px), tilt (deg), washi colour]
-const pinned: [string, string, number, number, number, string][] = [
-  ["/assets/hobbies/02-yoga.jpg", "yoga, every sunday", 6, 40, -4, "pink"],
-  ["/assets/hobbies/05-travel.jpg", "somewhere new", 36, 30, 3, "butter"],
-  ["/assets/hobbies/06-paint.jpg", "paint nights", 62, 70, -2, "sage"],
-  ["/assets/hobbies/08-hackthecoast.jpg", "hack the coast", 22, 300, 5, "blue"],
-  ["/assets/hobbies/04-snow.jpg", "winter", 54, 330, -6, "kraft"],
+// Photos already pinned: [src, caption, x (%), y (px), tilt (deg)]
+const pinned: [string, string, number, number, number][] = [
+  ["/assets/hobbies/02-yoga.jpg", "yoga, every sunday", 6, 40, -4],
+  ["/assets/hobbies/05-travel.jpg", "somewhere new", 36, 30, 3],
+  ["/assets/hobbies/06-paint.jpg", "paint nights", 62, 70, -2],
+  ["/assets/hobbies/08-hackthecoast.jpg", "hack the coast", 22, 300, 5],
+  ["/assets/hobbies/04-snow.jpg", "winter", 54, 330, -6],
 ];
 
-const stickers = [
-  { src: "/assets/graphics/star.svg", x: 3, y: 10, s: 46 },
-  { src: "/assets/graphics/heart.svg", x: 88, y: 18, s: 44 },
-  { src: "/assets/graphics/sun.svg", x: 47, y: 4, s: 42 },
-  { src: "/assets/graphics/plane.svg", x: 90, y: 60, s: 52 },
-  { src: "/assets/graphics/blossom.svg", x: 14, y: 78, s: 50 },
-  { src: "/assets/graphics/tomato.svg", x: 74, y: 88, s: 46 },
-  { src: "/assets/graphics/ticket.svg", x: 42, y: 84, s: 60 },
-  { src: "/assets/graphics/star.svg", x: 60, y: 14, s: 34 },
-];
+// Stickers scattered over the board: a fixed spread of the cut-outs.
+const boardStickers = [0, 4, 9, 13, 18, 22, 27, 33].map((i, n) => ({
+  src: stickerFiles[i % stickerFiles.length],
+  x: [3, 88, 47, 90, 14, 74, 42, 60][n],
+  y: [10, 18, 4, 60, 78, 88, 84, 14][n],
+  s: [46, 44, 42, 52, 50, 46, 60, 34][n],
+}));
 
-const tapes = ["pink", "butter", "sage", "blue", "kraft"];
+const washiFor = (i: number) => washiFiles[(i * 5) % washiFiles.length];
+const pinFor = (i: number) => pinFiles[(i * 3) % pinFiles.length];
+
+// Every sticker, for the "larp" effect to drop from the top of the page.
+const allStickers = stickerFiles;
 ---
 
 <section id="board" class="board" aria-labelledby="board-title" data-board>
@@ -51,12 +66,18 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     <header class="board-head">
       <p class="board-kicker">board</p>
       <h2 id="board-title" class="board-title">Notes, photos & <em>beyond work</em></h2>
-      <p class="board-lede">Move anything you like. Print a photo to pin it up.</p>
+      <p class="board-lede">Print a photo, then drag it onto the board. Move anything you like.</p>
     </header>
 
     <div class="board-layout">
-      <aside class="film" aria-label="Film camera">
-        <img class="film-img" src="/assets/board/film.webp" alt="" loading="lazy" decoding="async" />
+      <aside class="booth" aria-label="Photo booth">
+        <div class="booth-body">
+          <div class="booth-slot" aria-hidden="true"></div>
+          <div class="booth-window" data-booth-window>
+            <!-- Printed photos fall into this window, one at a time. -->
+          </div>
+          <div class="booth-tray" aria-hidden="true"></div>
+        </div>
         <button type="button" class="print-btn" data-print data-sources={JSON.stringify(printSources)}>
           print a photo
         </button>
@@ -65,9 +86,9 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
 
       <div class="cork" data-cork>
         {
-          pinned.map(([src, caption, x, y, tilt, tape]) => (
+          pinned.map(([src, caption, x, y, tilt], i) => (
             <figure class="pin photo" data-drag style={`left:${x}%;top:${y}px;--r:${tilt}deg`}>
-              <span class={`washi washi-${tape}`} aria-hidden="true"></span>
+              <img class="washi-tape" src={washiFor(i)} alt="" aria-hidden="true" draggable="false" />
               <img src={src} alt={caption} loading="lazy" decoding="async" draggable="false" />
               <figcaption>{caption}</figcaption>
             </figure>
@@ -75,30 +96,31 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
         }
 
         <figure class="pin receipt" data-drag style="left:44%;top:300px;--r:-2deg">
-          <span class="washi washi-butter" aria-hidden="true"></span>
+          <img class="washi-tape" src={washiFor(7)} alt="" aria-hidden="true" draggable="false" />
           <img src="/assets/board/receipt.webp" alt="A Receiptify receipt of my most-played songs" draggable="false" />
         </figure>
 
         {
           notes.map((title, i) => (
             <div class={`pin note note-${(i % 3) + 1}`} data-drag style={`left:${[72, 3, 58, 30][i % 4]}%;top:${[210, 430, 470, 560][i % 4]}px;--r:${[4, -3, 2, -5][i % 4]}deg`}>
-              <span class={`washi washi-${tapes[i % tapes.length]}`} aria-hidden="true"></span>
+              <img class="pushpin" src={pinFor(i)} alt="" aria-hidden="true" draggable="false" />
               <p>{title}</p>
             </div>
           ))
         }
 
         {
-          stickers.map((s) => (
-            <img class="pin sticker" data-drag src={s.src} alt="" width={s.s} height={s.s} draggable="false" style={`left:${s.x}%;top:${s.y}%;width:${s.s}px`} />
+          boardStickers.map((s) => (
+            <img class="pin sticker" data-drag src={s.src} alt="" draggable="false" style={`left:${s.x}%;top:${s.y}%;width:${s.s}px`} />
           ))
         }
 
-        <!-- Printed polaroids land here, on top of everything else. -->
+        <!-- Photos dropped from the booth land here, on top of everything else. -->
         <div class="printed" data-printed></div>
       </div>
     </div>
   </div>
+  <script type="application/json" id="sticker-list" set:html={JSON.stringify(allStickers)}></script>
 </section>
 
 <style>
@@ -143,14 +165,14 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
 
   .board-layout {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 300px minmax(0, 1fr);
     gap: 2rem;
     margin-top: 2.5rem;
     align-items: start;
   }
 
-  /* Film strip, left of the board. */
-  .film {
+  /* Photo booth. The slot is fixed; photos slide out of it and fall to the tray. */
+  .booth {
     position: sticky;
     top: 5.5rem;
     display: flex;
@@ -158,12 +180,66 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     align-items: center;
     gap: 1rem;
   }
-  .film-img {
-    width: 100%;
-    max-width: 240px;
-    height: auto;
-    filter: drop-shadow(6px 8px 0 rgba(43, 36, 32, 0.25));
+  .booth-body {
+    position: relative;
+    width: 240px;
+    padding: 18px 18px 14px;
+    background: linear-gradient(90deg, #3a1f14, #6b3b26 50%, #3a1f14);
+    border-radius: 14px;
+    box-shadow: 6px 8px 0 rgba(43, 36, 32, 0.3), inset 0 0 0 3px #1f0f08;
   }
+  /* The stationary slit at the top of the booth. */
+  .booth-slot {
+    position: relative;
+    z-index: 2;
+    height: 14px;
+    margin: 0 -8px 0;
+    background: #0d0705;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 2px 0 rgba(255, 255, 255, 0.15);
+  }
+  .booth-window {
+    position: relative;
+    height: 420px;
+    margin: 0 4px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #cfd3d6, #8f969c 45%, #b9bec2);
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+  }
+  .booth-tray {
+    height: 16px;
+    margin: 0 -2px;
+    background: #2b1408;
+    border-radius: 0 0 10px 10px;
+    box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.12);
+  }
+  /* A printed photo strip frame: black border, like the booth's prints. */
+  .strip-photo {
+    position: absolute;
+    left: 25px;
+    top: 0;
+    box-sizing: border-box;
+    width: 180px;
+    height: 250px;
+    padding: 6px;
+    background: #101010;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.35);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .strip-photo img {
+    display: block;
+    width: 100%;
+    height: 238px;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .strip-photo.is-dragging {
+    cursor: grabbing;
+  }
+
   .print-btn {
     padding: 0.7rem 1.2rem;
     border: 2px solid var(--ink);
@@ -176,7 +252,11 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     cursor: pointer;
     box-shadow: 4px 4px 0 var(--ink);
   }
-  .print-btn:active {
+  .print-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .print-btn:active:not(:disabled) {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0 var(--ink);
   }
@@ -216,7 +296,6 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     cursor: grab;
     user-select: none;
     touch-action: none;
-    transition: box-shadow 0.2s ease;
     filter: drop-shadow(3px 5px 0 rgba(43, 36, 32, 0.28));
   }
   .pin.is-dragging {
@@ -230,7 +309,7 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     background: #fbf7ee;
     width: 200px;
   }
-  .photo img {
+  .photo > img:not(.washi-tape) {
     display: block;
     width: 100%;
     height: 180px;
@@ -245,12 +324,33 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     color: var(--ink);
   }
 
+  /* Washi tape from the reference sheet, across the top of an item. */
+  .washi-tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 120px;
+    height: auto;
+    margin-left: -60px;
+    transform: rotate(-4deg);
+    pointer-events: none;
+  }
+  .pushpin {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 30px;
+    height: auto;
+    margin-left: -15px;
+    pointer-events: none;
+  }
+
   /* Receipt */
   .receipt {
     width: 210px;
     background: transparent;
   }
-  .receipt img {
+  .receipt img:not(.washi-tape) {
     display: block;
     width: 100%;
     height: auto;
@@ -284,69 +384,23 @@ const tapes = ["pink", "butter", "sage", "blue", "kraft"];
     height: auto;
   }
 
-  /* Washi tape: a translucent strip across the top of an item. */
-  .washi {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    width: 86px;
-    height: 26px;
-    margin-left: -43px;
-    opacity: 0.85;
-    transform: rotate(-4deg);
-    box-shadow: 0 1px 2px rgba(43, 36, 32, 0.15);
-    pointer-events: none;
-  }
-  .washi-pink {
-    background: repeating-linear-gradient(90deg, rgba(234, 90, 139, 0.8) 0 10px, rgba(255, 255, 255, 0.35) 10px 14px);
-  }
-  .washi-butter {
-    background: rgba(245, 216, 103, 0.8);
-  }
-  .washi-sage {
-    background: repeating-linear-gradient(45deg, rgba(154, 166, 122, 0.85) 0 6px, rgba(255, 255, 255, 0.3) 6px 9px);
-  }
-  .washi-blue {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 2px, transparent 2.5px) 0 0 / 9px 9px, rgba(47, 95, 208, 0.75);
-  }
-  .washi-kraft {
-    background: rgba(185, 139, 94, 0.85);
-  }
-
-  /* Printed polaroid: slides out of the film and lands on the board. */
-  .printed .photo {
-    animation: print-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  @keyframes print-in {
-    0% {
-      opacity: 0;
-      transform: translate(-260px, -40px) rotate(-14deg) scale(0.5);
-    }
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 1;
-      transform: rotate(var(--r, 0deg));
-    }
-  }
-
   @media (max-width: 860px) {
     .board-layout {
       grid-template-columns: 1fr;
     }
-    .film {
+    .booth {
       position: relative;
       top: 0;
-      flex-direction: row;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .film-img {
-      max-width: 150px;
     }
     .cork {
       height: 1000px;
     }
+  }
+</style>
+
+<style is:global>
+  /* Printed photo: slides in from the slot and settles in the tray. */
+  .strip-photo[data-landed] {
+    will-change: transform;
   }
 </style>

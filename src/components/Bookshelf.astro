@@ -41,7 +41,7 @@ const books = releases.map((r, i) => {
     title: d.title,
     year,
     period: d.period,
-    image: d.image || "/assets/graphics/book.svg",
+    image: d.image || "/assets/stickers/sheet21-01.webp",
     result: d.result,
     bullets: d.bullets.map((b) => b.text).slice(0, 3),
     href: d.links?.live ?? d.links?.github ?? r.href,
@@ -90,7 +90,7 @@ const books = releases.map((r, i) => {
     </div>
 
     <div class="me" data-me>
-      <div class="me-bubble" data-bubble aria-live="polite">click a book to read!</div>
+      <div class="me-bubble" data-bubble aria-live="polite"></div>
       <button type="button" class="me-btn" data-me-btn data-messages='["click a book to read!","thanks for popping by","try typing \"larp\""]' aria-label="Say something">
         <img src="/assets/bookshelf/me-sticker.webp" alt="A photo of me with a giant bunny mascot" draggable="false" />
       </button>
@@ -385,13 +385,14 @@ const books = releases.map((r, i) => {
     fill: currentColor;
   }
 
-  /* Me: a sticker that rides across the screen as you scroll. Hover to swell. */
+  /* Me: a small sticker in the bottom right. It rides up to the top right as the
+     experiences panel comes in. Hover to swell. */
   .me {
     position: absolute;
-    left: clamp(1rem, 3vw, 2.5rem);
+    right: clamp(1rem, 3vw, 2.5rem);
     bottom: 9vh;
     z-index: 6;
-    width: clamp(110px, 12vw, 170px);
+    width: clamp(72px, 7vw, 104px);
     will-change: transform;
   }
   .me-btn {
@@ -418,11 +419,12 @@ const books = releases.map((r, i) => {
     height: auto;
     filter: drop-shadow(4px 6px 0 rgba(43, 36, 32, 0.3));
   }
+  /* The bubble only shows for three seconds after a click. */
   .me-bubble {
     position: absolute;
-    left: 70%;
-    bottom: 100%;
-    margin-bottom: 0.4rem;
+    right: 100%;
+    bottom: 55%;
+    margin-right: 0.5rem;
     width: max-content;
     max-width: 220px;
     background: var(--paper);
@@ -433,14 +435,14 @@ const books = releases.map((r, i) => {
     font-size: 1.25rem;
     line-height: 1.1;
     box-shadow: 3px 3px 0 var(--ink);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
   }
-  .me-bubble::after {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 100%;
-    border: 8px solid transparent;
-    border-top-color: var(--ink);
+  .me-bubble.is-on {
+    opacity: 1;
+    transform: none;
   }
 
   .shelf-track.has-open .book:not(.is-active)
