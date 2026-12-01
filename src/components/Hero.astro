@@ -100,10 +100,10 @@ const sparkle = [
   .hero-photo-wrap {
     position: absolute;
     left: 3vw;
-    bottom: -2vh;
-    height: 94vh;
+    top: calc(3.5rem + 3vh);
+    bottom: -6vh;
     z-index: 2;
-    transform: rotate(-2deg);
+    transform: rotate(-1deg);
     transform-origin: 50% 100%;
   }
   .hero-photo {
@@ -124,8 +124,8 @@ const sparkle = [
   }
   .hero-label {
     position: absolute;
-    left: 26vw;
-    top: 13vh;
+    left: 50vw;
+    top: 14vh;
     margin: 0;
     background: var(--ink);
     color: var(--paper);
@@ -135,7 +135,7 @@ const sparkle = [
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 0.45rem 0.9rem;
-    transform: rotate(-5deg);
+    transform: rotate(-1deg);
     box-shadow: 5px 5px 0 rgba(43, 36, 32, 0.3);
   }
   .hero-name {
@@ -145,7 +145,7 @@ const sparkle = [
     color: var(--hero-cream);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(4.5rem, 13vw, 12rem);
+    font-size: clamp(4rem, 11vw, 10rem);
     line-height: 0.85;
     letter-spacing: -0.03em;
     text-shadow: 6px 6px 0 var(--ink);
@@ -156,20 +156,20 @@ const sparkle = [
     white-space: nowrap;
   }
   .hero-name-first {
-    left: 24vw;
-    top: 22vh;
-    transform: rotate(-3deg);
+    left: 46vw;
+    top: 24vh;
+    transform: rotate(-0.5deg);
   }
   .hero-name-last {
-    left: 40vw;
-    top: 44vh;
+    left: 58vw;
+    top: 46vh;
     font-style: italic;
-    transform: rotate(2deg);
+    transform: rotate(0.5deg);
   }
   .hero-pill {
     position: absolute;
-    left: 58vw;
-    top: 66vh;
+    left: 68vw;
+    top: 68vh;
     margin: 0;
     border: 2.5px solid var(--hero-cream);
     border-radius: 999px;
@@ -179,7 +179,7 @@ const sparkle = [
     font-family: var(--font-display);
     font-style: italic;
     font-size: clamp(1.1rem, 1.7vw, 1.5rem);
-    transform: rotate(3deg);
+    transform: rotate(0.5deg);
     box-shadow: 4px 4px 0 var(--ink);
   }
 
@@ -197,8 +197,8 @@ const sparkle = [
      is measured from this element, so they always match. */
   .hero-zoom-star {
     position: absolute;
-    left: calc(37vw - clamp(60px, 7.5vw, 105px));
-    bottom: 16%;
+    left: calc(34vw - clamp(60px, 7.5vw, 105px));
+    bottom: 14%;
     width: clamp(120px, 15vw, 210px);
     aspect-ratio: 1;
     z-index: 6;
@@ -214,27 +214,26 @@ const sparkle = [
 
   @media (max-width: 767px) {
     .hero-photo-wrap {
-      height: 66vh;
       left: 2vw;
     }
     .hero-label {
-      left: 36vw;
-      top: 12vh;
+      left: 34vw;
+      top: 13vh;
     }
     .hero-name {
-      font-size: clamp(3.8rem, 19vw, 5.8rem);
+      font-size: clamp(3.8rem, 17vw, 5.8rem);
     }
     .hero-name-first {
-      left: 34vw;
-      top: 22vh;
+      left: 30vw;
+      top: 24vh;
     }
     .hero-name-last {
-      left: 26vw;
-      top: 40vh;
+      left: 40vw;
+      top: 44vh;
     }
     .hero-pill {
-      left: 40vw;
-      top: 60vh;
+      left: 42vw;
+      top: 66vh;
     }
     .hero-zoom-star {
       left: calc(70vw - 55px);
