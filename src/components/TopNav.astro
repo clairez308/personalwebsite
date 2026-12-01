@@ -1,0 +1,136 @@
+---
+import { site } from "../content/site";
+
+// Rectangular bar across the top. It sticks as you scroll. The star on the
+// left goes back to the top of the page.
+---
+
+<nav aria-label="Site" class="top-nav">
+  <a href="#top" class="top-nav-star" aria-label="Back to top" data-to-top-link>
+    <svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true">
+      <polygon points="50,3 61,36 96,36 68,57 79,91 50,70 21,91 32,57 4,36 39,36" fill="#fff8f0" stroke="#2b2420" stroke-width="6" stroke-linejoin="round" />
+    </svg>
+  </a>
+
+  <ul class="top-nav-links">
+    {
+      site.sections.map((s) => (
+        <li>
+          <a href={`#${s.id}`} data-tab={s.id}>{s.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a href={site.resumePath} target="_blank" rel="noopener" class="top-nav-resume">résumé ↗</a>
+
+  <details class="top-nav-menu">
+    <summary>menu</summary>
+    <ul>
+      {
+        site.sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`} data-tab={s.id}>{s.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</nav>
+
+<style>
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.5rem;
+    padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+    background: #ea5a8b;
+    color: #fff8f0;
+    border-bottom: 2.5px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+  }
+  .top-nav-star {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    transition: transform 0.25s ease;
+  }
+  .top-nav-star:hover,
+  .top-nav-star:focus-visible {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  .top-nav-links {
+    display: flex;
+    gap: clamp(0.8rem, 2.4vw, 2.2rem);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .top-nav-links a,
+  .top-nav-resume {
+    color: inherit;
+    text-decoration: none;
+  }
+  .top-nav-links a {
+    padding: 0.2rem 0.1rem;
+    border-bottom: 2px solid transparent;
+  }
+  .top-nav-links a:hover,
+  .top-nav-links a[data-active="true"] {
+    border-bottom-color: var(--ink);
+  }
+  .top-nav-resume {
+    border: 2px solid currentColor;
+    padding: 0.35rem 0.7rem;
+    white-space: nowrap;
+  }
+  .top-nav-resume:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .top-nav-menu {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .top-nav-links,
+    .top-nav-resume {
+      display: none;
+    }
+    .top-nav-menu {
+      display: block;
+      margin-left: auto;
+    }
+    .top-nav-menu summary {
+      cursor: pointer;
+      list-style: none;
+      border: 2px solid currentColor;
+      padding: 0.3rem 0.6rem;
+    }
+    .top-nav-menu ul {
+      position: absolute;
+      right: 0.75rem;
+      top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.6rem;
+      margin: 0;
+      list-style: none;
+      background: #ea5a8b;
+      border: 2px solid var(--ink);
+    }
+    .top-nav-menu a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+</style>

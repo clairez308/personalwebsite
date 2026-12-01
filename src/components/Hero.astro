@@ -1,70 +1,233 @@
 ---
-import { site } from "../content/site";
-import HeroSticker from "./HeroSticker.tsx";
+import { starPoints } from "../lib/star";
 
-const { hero, socials, resumePath } = site;
-
-// Each margin note gets a small Twemoji sticker next to it (CC-BY 4.0, see the footer).
-const noteIcons = ["/assets/graphics/memo.svg", "/assets/graphics/star.svg", "/assets/graphics/plane.svg", "/assets/graphics/notebook.svg"];
+// The hero: a pink poster with the cutout photo, the name, and a white star
+// at the photo's bottom right. hero.ts pins this block and punches the star
+// out of it, so the Projects section shows through as the star grows.
+const zoomPoints = starPoints(50, 50, 48);
+const sparkle = [
+  { cls: "hero-spark-a", size: 64 },
+  { cls: "hero-spark-b", size: 40 },
+  { cls: "hero-spark-c", size: 52 },
+];
 ---
 
-<header id="top" class="relative">
-  <!-- Faint stickers behind the copy: the slowest parallax layer -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img data-depth="0.25" src="/assets/graphics/star.svg" alt="" class="absolute hidden left-[8%] top-[18%] h-10 w-10 opacity-50 md:block" />
-    <img data-depth="0.25" src="/assets/graphics/sun.svg" alt="" class="absolute right-[10%] top-[60%] hidden h-9 w-9 opacity-60 md:block" />
+<header id="top" class="hero-zoom">
+  <!-- Hand-drawn wobble, used by the photo edge, the star and the sparkles. -->
+  <svg width="0" height="0" class="hero-defs" aria-hidden="true" focusable="false">
+    <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <div class="hero-mask" data-hero-mask>
+    <div class="hero-photo-wrap" data-depth="0.6">
+      <img
+        class="hero-photo"
+        src="/assets/hero/claire-cutout.webp"
+        alt="Claire Zhang, standing on a steep street in San Francisco"
+        width="660"
+        height="1100"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <div class="hero-copy" data-depth="0.2">
+      <p class="hero-label">CS @ UBC</p>
+      <h1 class="hero-name">
+        <span class="hero-name-first">Claire</span>
+        <span class="hero-name-last">Zhang</span>
+      </h1>
+      <p class="hero-pill"><span aria-hidden="true">*</span> aspiring PM</p>
+      <p class="hero-sig font-hand">claire z.</p>
+    </div>
+
+    {
+      sparkle.map((s) => (
+        <svg class={`hero-spark ${s.cls}`} data-depth="0.3" width={s.size} height={s.size} viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points={starPoints(50, 50, 46, 0.42)} fill="#fff8f0" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" filter="url(#hand-drawn)" />
+        </svg>
+      ))
+    }
   </div>
 
-  <div data-hero-content class="mx-auto grid max-w-[1080px] items-center gap-10 px-4 pb-24 pt-24 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:pt-32">
-    <div>
-      <p class="font-hand text-2xl text-tomato">{hero.handwritten}</p>
-      <h1 class="font-display mt-2 text-5xl leading-tight md:text-7xl">{hero.headline}</h1>
-      <p class="mt-6 max-w-prose text-lg text-ink-soft">{hero.lede}</p>
-      <ul class="mt-5 flex flex-wrap gap-2 font-mono text-sm text-ink-soft">
-        {hero.tags.map((tag) => <li>[{tag}]</li>)}
-      </ul>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#work" class="rounded-md bg-tomato px-5 py-3 text-paper shadow-sm hover:brightness-95">see my work ↓</a>
-        <a href={resumePath} target="_blank" rel="noopener" class="rounded-md border-2 border-ink px-5 py-3 hover:bg-paper-deep">résumé ↗</a>
-      </div>
-      <ul class="mt-8 flex flex-wrap gap-4 font-mono text-sm">
-        <li><a class="underline decoration-kraft underline-offset-4" href={socials.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="underline decoration-kraft underline-offset-4" href={socials.github} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="underline decoration-kraft underline-offset-4" href={`mailto:${socials.email}`}>Email</a></li>
-      </ul>
-    </div>
-
-    <div class="mx-auto w-full max-w-sm">
-      <div data-depth="0.9" class="relative">
-        <div class="sticker-wrap relative aspect-[4/5] w-full">
-          <!-- Real image in the HTML. The sticker island takes over once it mounts. -->
-          <img
-            src="/assets/claire-headshot.jpg"
-            alt="Claire Zhang"
-            width="800"
-            height="1000"
-            class="sticker-fallback absolute inset-0 h-full w-full -rotate-2 rounded-sm border-[10px] border-white object-cover shadow-lg"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <div class="sticker-island absolute inset-0">
-            <HeroSticker client:visible />
-          </div>
-        </div>
-      </div>
-
-      <!-- The notes sit under the photo, so nothing covers it. -->
-      <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-3" aria-label="Notes about me">
-        {
-          hero.annotations.map((note, i) => (
-            <li class="flex items-center gap-2 font-hand text-xl leading-tight text-ink">
-              <img src={noteIcons[i % noteIcons.length]} alt="" width="24" height="24" class="h-6 w-6 flex-none" />
-              <span>{note}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+  <!-- The zoom star: its outline sits exactly over the hole in the mask. -->
+  <div class="hero-zoom-star" data-zoom-star aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="hero-zoom-svg">
+      <polygon points={zoomPoints} fill="#fff8f0" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
+    </svg>
+    <p class="hero-hint font-hand">keep scrolling ↓</p>
   </div>
 </header>
+
+<style>
+  .hero-zoom {
+    --hero-pink: #ea5a8b;
+    --hero-cream: #fff8f0;
+    position: relative;
+    z-index: 5;
+    height: 100vh;
+    height: 100svh;
+    width: 100%;
+  }
+  .hero-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  .hero-mask {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-pink);
+    overflow: hidden;
+  }
+  /* Halftone dots, as in the poster reference. */
+  .hero-mask::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(43, 36, 32, 0.28) 1.1px, transparent 1.5px);
+    background-size: 9px 9px;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .hero-photo-wrap {
+    position: absolute;
+    left: clamp(0.5rem, 3vw, 2.75rem);
+    bottom: 0;
+    height: 88vh;
+    will-change: transform;
+  }
+  .hero-photo {
+    display: block;
+    height: 100%;
+    width: auto;
+    filter: url(#hand-drawn) drop-shadow(0 10px 14px rgba(43, 36, 32, 0.25));
+  }
+  .hero-copy {
+    position: absolute;
+    right: clamp(1.25rem, 6vw, 6rem);
+    top: 50%;
+    width: min(46vw, 620px);
+    transform: translateY(-50%);
+    color: var(--hero-cream);
+    will-change: transform;
+  }
+  .hero-label {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.9rem;
+    transform: rotate(-2deg);
+    box-shadow: 4px 4px 0 rgba(43, 36, 32, 0.25);
+  }
+  .hero-name {
+    margin: 0.7rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(4.25rem, 13vw, 10.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+  }
+  .hero-name-first,
+  .hero-name-last {
+    display: block;
+  }
+  .hero-name-last {
+    font-style: italic;
+    padding-left: 0.4em;
+  }
+  .hero-pill {
+    display: inline-block;
+    margin-top: 1.25rem;
+    border: 2.5px solid var(--hero-cream);
+    border-radius: 999px;
+    padding: 0.45rem 1.3rem 0.5rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  }
+  .hero-sig {
+    position: absolute;
+    right: 0;
+    bottom: -2.6rem;
+    margin: 0;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    transform: rotate(-6deg);
+  }
+  .hero-spark {
+    position: absolute;
+    overflow: visible;
+    will-change: transform;
+  }
+  .hero-spark-a { top: 12%; left: 46%; }
+  .hero-spark-b { top: 86%; left: 52%; }
+  .hero-spark-c { top: 22%; right: 3%; }
+
+  /* The zoom star sits on the photo's bottom right corner. The mask hole
+     is measured from this element, so they always match. */
+  .hero-zoom-star {
+    position: absolute;
+    left: calc(36vw - clamp(60px, 7.5vw, 105px));
+    bottom: 10%;
+    width: clamp(120px, 15vw, 210px);
+    aspect-ratio: 1;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+  .hero-zoom-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .hero-hint {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    margin: 0.2rem 0 0;
+    white-space: nowrap;
+    color: var(--hero-cream);
+    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+    transform: translateX(-50%) rotate(-8deg);
+  }
+
+  @media (max-width: 767px) {
+    .hero-photo-wrap {
+      height: 62vh;
+      left: 4vw;
+    }
+    .hero-copy {
+      top: 14vh;
+      right: auto;
+      left: 6vw;
+      width: auto;
+      transform: none;
+    }
+    .hero-name {
+      font-size: clamp(3.6rem, 19vw, 5.5rem);
+    }
+    .hero-sig {
+      bottom: -2rem;
+    }
+    .hero-zoom-star {
+      left: calc(84vw - 55px);
+      bottom: 6%;
+      width: 110px;
+    }
+    .hero-hint {
+      display: none;
+    }
+    .hero-spark-b {
+      display: none;
+    }
+  }
+</style>
