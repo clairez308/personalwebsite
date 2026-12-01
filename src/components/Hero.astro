@@ -1,19 +1,21 @@
 ---
 import { starPoints } from "../lib/star";
 
-// The hero: a pink poster with the cutout photo, the name, and a white star
-// at the photo's bottom right. hero.ts pins this block and punches the star
-// out of it, so the Projects section shows through as the star grows.
+// The hero: a pink poster. The cutout photo sits on the left, and the name,
+// the label and the pill are layered over it, the way a magazine cover overlaps
+// its elements. A white star on the photo's bottom right is the zoom target:
+// hero.ts pins this block and punches the star out of it, so Projects shows
+// through as the star grows.
 const zoomPoints = starPoints(50, 50, 48);
 const sparkle = [
-  { cls: "hero-spark-a", size: 64 },
-  { cls: "hero-spark-b", size: 40 },
-  { cls: "hero-spark-c", size: 52 },
+  { cls: "hero-spark-a", size: 70 },
+  { cls: "hero-spark-b", size: 44 },
+  { cls: "hero-spark-c", size: 56 },
 ];
 ---
 
 <header id="top" class="hero-zoom">
-  <!-- Hand-drawn wobble, used by the photo edge, the star and the sparkles. -->
+  <!-- Hand-drawn wobble, used by the stars. -->
   <svg width="0" height="0" class="hero-defs" aria-hidden="true" focusable="false">
     <filter id="hand-drawn" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
@@ -25,9 +27,9 @@ const sparkle = [
     <div class="hero-photo-wrap" data-depth="0.6">
       <img
         class="hero-photo"
-        src="/assets/hero/claire-cutout.webp"
-        alt="Claire Zhang, standing on a steep street in San Francisco"
-        width="660"
+        src="/assets/hero/claire-hero.webp"
+        alt="Claire Zhang, looking at the camera on a sunny street"
+        width="807"
         height="1100"
         fetchpriority="high"
         decoding="async"
@@ -41,7 +43,6 @@ const sparkle = [
         <span class="hero-name-last">Zhang</span>
       </h1>
       <p class="hero-pill"><span aria-hidden="true">*</span> aspiring PM</p>
-      <p class="hero-sig font-hand">claire z.</p>
     </div>
 
     {
@@ -58,7 +59,6 @@ const sparkle = [
     <svg viewBox="0 0 100 100" class="hero-zoom-svg">
       <polygon points={zoomPoints} fill="#fff8f0" stroke="#2b2420" stroke-width="2.4" stroke-linejoin="round" filter="url(#hand-drawn)" />
     </svg>
-    <p class="hero-hint font-hand">keep scrolling ↓</p>
   </div>
 </header>
 
@@ -93,31 +93,40 @@ const sparkle = [
     opacity: 0.5;
     mix-blend-mode: multiply;
     pointer-events: none;
+    z-index: 0;
   }
+
+  /* Photo: large, anchored bottom left, and the layer under the type. */
   .hero-photo-wrap {
     position: absolute;
-    left: clamp(0.5rem, 3vw, 2.75rem);
-    bottom: 0;
-    height: 88vh;
-    will-change: transform;
+    left: 3vw;
+    bottom: -2vh;
+    height: 94vh;
+    z-index: 2;
+    transform: rotate(-2deg);
+    transform-origin: 50% 100%;
   }
   .hero-photo {
     display: block;
     height: 100%;
     width: auto;
-    filter: url(#hand-drawn) drop-shadow(0 10px 14px rgba(43, 36, 32, 0.25));
+    border: 0;
+    border-radius: 0;
   }
+
+  /* Copy: every piece is placed on its own, so they overlap freely. */
   .hero-copy {
     position: absolute;
-    right: clamp(1.25rem, 6vw, 6rem);
-    top: 50%;
-    width: min(46vw, 620px);
-    transform: translateY(-50%);
-    color: var(--hero-cream);
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
     will-change: transform;
   }
   .hero-label {
-    display: inline-block;
+    position: absolute;
+    left: 26vw;
+    top: 13vh;
+    margin: 0;
     background: var(--ink);
     color: var(--paper);
     font-family: var(--font-mono);
@@ -126,60 +135,73 @@ const sparkle = [
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 0.45rem 0.9rem;
-    transform: rotate(-2deg);
-    box-shadow: 4px 4px 0 rgba(43, 36, 32, 0.25);
+    transform: rotate(-5deg);
+    box-shadow: 5px 5px 0 rgba(43, 36, 32, 0.3);
   }
   .hero-name {
-    margin: 0.7rem 0 0;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    color: var(--hero-cream);
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(4.25rem, 13vw, 10.5rem);
-    line-height: 0.86;
+    font-size: clamp(4.5rem, 13vw, 12rem);
+    line-height: 0.85;
     letter-spacing: -0.03em;
+    text-shadow: 6px 6px 0 var(--ink);
   }
   .hero-name-first,
   .hero-name-last {
-    display: block;
+    position: absolute;
+    white-space: nowrap;
+  }
+  .hero-name-first {
+    left: 24vw;
+    top: 22vh;
+    transform: rotate(-3deg);
   }
   .hero-name-last {
+    left: 40vw;
+    top: 44vh;
     font-style: italic;
-    padding-left: 0.4em;
+    transform: rotate(2deg);
   }
   .hero-pill {
-    display: inline-block;
-    margin-top: 1.25rem;
+    position: absolute;
+    left: 58vw;
+    top: 66vh;
+    margin: 0;
     border: 2.5px solid var(--hero-cream);
     border-radius: 999px;
     padding: 0.45rem 1.3rem 0.5rem;
+    background: var(--hero-pink);
+    color: var(--hero-cream);
     font-family: var(--font-display);
     font-style: italic;
     font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    transform: rotate(3deg);
+    box-shadow: 4px 4px 0 var(--ink);
   }
-  .hero-sig {
-    position: absolute;
-    right: 0;
-    bottom: -2.6rem;
-    margin: 0;
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
-    transform: rotate(-6deg);
-  }
+
   .hero-spark {
     position: absolute;
+    z-index: 4;
     overflow: visible;
     will-change: transform;
   }
-  .hero-spark-a { top: 12%; left: 46%; }
-  .hero-spark-b { top: 86%; left: 52%; }
-  .hero-spark-c { top: 22%; right: 3%; }
+  .hero-spark-a { top: 9%; left: 72%; }
+  .hero-spark-b { top: 74%; left: 30%; }
+  .hero-spark-c { top: 34%; left: 2%; }
 
   /* The zoom star sits on the photo's bottom right corner. The mask hole
      is measured from this element, so they always match. */
   .hero-zoom-star {
     position: absolute;
-    left: calc(36vw - clamp(60px, 7.5vw, 105px));
-    bottom: 10%;
+    left: calc(37vw - clamp(60px, 7.5vw, 105px));
+    bottom: 16%;
     width: clamp(120px, 15vw, 210px);
     aspect-ratio: 1;
+    z-index: 6;
     transform-origin: 50% 50%;
     will-change: transform, opacity;
   }
@@ -189,42 +211,35 @@ const sparkle = [
     height: 100%;
     overflow: visible;
   }
-  .hero-hint {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    margin: 0.2rem 0 0;
-    white-space: nowrap;
-    color: var(--hero-cream);
-    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
-    transform: translateX(-50%) rotate(-8deg);
-  }
 
   @media (max-width: 767px) {
     .hero-photo-wrap {
-      height: 62vh;
-      left: 4vw;
+      height: 66vh;
+      left: 2vw;
     }
-    .hero-copy {
-      top: 14vh;
-      right: auto;
-      left: 6vw;
-      width: auto;
-      transform: none;
+    .hero-label {
+      left: 36vw;
+      top: 12vh;
     }
     .hero-name {
-      font-size: clamp(3.6rem, 19vw, 5.5rem);
+      font-size: clamp(3.8rem, 19vw, 5.8rem);
     }
-    .hero-sig {
-      bottom: -2rem;
+    .hero-name-first {
+      left: 34vw;
+      top: 22vh;
+    }
+    .hero-name-last {
+      left: 26vw;
+      top: 40vh;
+    }
+    .hero-pill {
+      left: 40vw;
+      top: 60vh;
     }
     .hero-zoom-star {
-      left: calc(84vw - 55px);
-      bottom: 6%;
+      left: calc(70vw - 55px);
+      bottom: 8%;
       width: 110px;
-    }
-    .hero-hint {
-      display: none;
     }
     .hero-spark-b {
       display: none;
