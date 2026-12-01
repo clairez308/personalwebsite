@@ -15,9 +15,10 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
 ---
 
 <section class="exp-panel" data-exp-panel aria-labelledby="exp-title">
+  <div class="exp-scroll" data-exp-scroll>
   <div class="exp-inner">
     <header class="exp-head">
-      <p class="exp-kicker">experience · 2022–2027</p>
+      <p class="exp-kicker">experiences</p>
       <h2 id="exp-title" class="exp-title">Places I've <em>been</em></h2>
       <p class="exp-lede">Work, leadership and community roles. Hover or tap a card to flip it.</p>
     </header>
@@ -63,6 +64,7 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
       }
     </ul>
   </div>
+  </div>
 </section>
 
 <style>
@@ -70,19 +72,23 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
     position: absolute;
     inset: 0;
     z-index: 4;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--paper);
-    padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+    overflow: hidden;
+    background: var(--experience-bg, #5b187d);
+    color: #fff8f0;
     will-change: transform;
   }
   .exp-panel::before {
     content: "";
     position: fixed;
     inset: 0;
-    background-image: radial-gradient(rgba(43, 36, 32, 0.12) 1px, transparent 1.4px);
+    background-image: radial-gradient(rgba(255, 248, 236, 0.12) 1px, transparent 1.4px);
     background-size: 10px 10px;
     pointer-events: none;
+  }
+  .exp-scroll {
+    position: relative;
+    padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
+    will-change: transform;
   }
   .exp-inner {
     position: relative;
@@ -114,7 +120,7 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
   }
   .exp-lede {
     margin: 0.8rem 0 0;
-    color: var(--ink-soft);
+    color: rgba(255, 248, 236, 0.8);
     font-size: 1rem;
   }
 
@@ -128,16 +134,16 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
     font-family: var(--font-display);
     font-size: 1.15rem;
     padding: 0.55rem 1.3rem 0.45rem;
-    border: 2px solid var(--ink);
+    border: 2px solid #fff8f0;
     border-bottom: 0;
     border-radius: 12px 12px 0 0;
-    background: var(--paper);
-    color: var(--ink);
+    background: transparent;
+    color: #fff8f0;
     cursor: pointer;
   }
   .exp-tab.is-on {
-    background: var(--pink, #ea5a8b);
-    color: var(--paper);
+    background: #fff8f0;
+    color: #5b187d;
   }
   .exp-tab:focus-visible {
     outline: 3px solid var(--ink);
@@ -151,12 +157,12 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--ink);
-    border-left: 2px solid var(--ink);
+    border-top: 2px solid #fff8f0;
+    border-left: 2px solid #fff8f0;
   }
   .exp-cell {
-    border-right: 2px solid var(--ink);
-    border-bottom: 2px solid var(--ink);
+    border-right: 2px solid #fff8f0;
+    border-bottom: 2px solid #fff8f0;
     padding: 1.2rem;
   }
   .exp-cell[hidden] {
@@ -269,7 +275,7 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
     font-family: var(--font-display);
     font-size: 0.95rem;
     white-space: nowrap;
-    color: var(--ink-soft);
+    color: rgba(255, 248, 236, 0.8);
   }
   .exp-org {
     font-family: var(--font-display);
@@ -283,12 +289,12 @@ const badgeFor = (e: { current?: boolean; incoming?: boolean }) =>
     margin-top: 0.8rem;
   }
   .exp-tag {
-    border: 1.5px solid var(--ink);
+    border: 1.5px solid #fff8f0;
     border-radius: 999px;
     padding: 0.15rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--ink);
+    color: #fff8f0;
   }
 
   @media (max-width: 1023px) {

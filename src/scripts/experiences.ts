@@ -16,6 +16,8 @@ if (panel) {
     cells.forEach((cell) => {
       cell.hidden = filter === "featured" && cell.dataset.featured !== "true";
     });
+    // The shelf needs to know the list is taller or shorter now.
+    document.dispatchEvent(new Event("experiences:filter"));
   };
 
   tabs.forEach((tab) => tab.addEventListener("click", () => apply(tab.dataset.filter ?? "featured")));

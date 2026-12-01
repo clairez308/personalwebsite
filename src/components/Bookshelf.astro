@@ -52,7 +52,7 @@ const books = releases.map((r, i) => {
 <section class="bookshelf" data-bookshelf>
   <div class="shelf-pin">
     <header class="shelf-head">
-      <p class="shelf-kicker">projects · 2025–2026</p>
+      <p class="shelf-kicker">projects</p>
       <h2 class="shelf-title">Cool projects <span>I've built</span></h2>
     </header>
 
@@ -71,14 +71,14 @@ const books = releases.map((r, i) => {
                 <span class="face spine" aria-hidden="true">
                   <span class="spine-ver">{b.version}</span>
                   <span class="spine-title">{b.title}</span>
-                  <span class="spine-label">VHS</span>
+                  <span class="spine-stars"><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg></span>
                 </span>
                 <span class="face cover" aria-hidden="true">
                   <img src={b.image} alt="" loading="lazy" decoding="async" />
                   <span class="cover-year">{b.year}</span>
                   <span class="cover-band">
                     <span>{b.title}</span>
-                    <span class="cover-vhs">VHS</span>
+                    <span class="cover-vhs"><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg><svg class="mini-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg></span>
                   </span>
                 </span>
               </span>
@@ -89,7 +89,12 @@ const books = releases.map((r, i) => {
       </div>
     </div>
 
-    <p class="shelf-hint font-hand">hover a case · click to open · scroll to keep going</p>
+    <div class="me" data-me>
+      <div class="me-bubble" data-bubble aria-live="polite">click a book to read!</div>
+      <button type="button" class="me-btn" data-me-btn data-messages='["click a book to read!","thanks for popping by","try typing \"larp\""]' aria-label="Say something">
+        <img src="/assets/bookshelf/me-sticker.webp" alt="A photo of me with a giant bunny mascot" draggable="false" />
+      </button>
+    </div>
 
     <Experiences />
   </div>
@@ -307,14 +312,6 @@ const books = releases.map((r, i) => {
     text-overflow: ellipsis;
     max-height: calc(var(--H) - 150px);
   }
-  .spine-label {
-    border: 2px solid currentColor;
-    padding: 0.15rem 0.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-  }
   /* The cover image fills the cover exactly, cropped to its size. */
   .face.cover img {
     position: absolute;
@@ -370,24 +367,84 @@ const books = releases.map((r, i) => {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .spine-stars,
+  .cover-vhs {
+    display: flex;
+    gap: 2px;
+  }
+  .spine-stars {
+    flex-direction: column;
+    align-items: center;
+  }
   .cover-vhs {
     flex: none;
-    border: 2px solid currentColor;
-    padding: 0.1rem 0.3rem;
+  }
+  .mini-star {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
   }
 
-  .shelf-track.has-open .book:not(.is-active) {
-    opacity: 0.12;
-  }
-
-  .shelf-hint {
+  /* Me: a sticker that rides across the screen as you scroll. Hover to swell. */
+  .me {
     position: absolute;
-    left: clamp(1.25rem, 4vw, 3rem);
-    bottom: 3.5vh;
-    z-index: 2;
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 1.2rem;
+    left: clamp(1rem, 3vw, 2.5rem);
+    bottom: 9vh;
+    z-index: 6;
+    width: clamp(110px, 12vw, 170px);
+    will-change: transform;
+  }
+  .me-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .me-btn:hover,
+  .me-btn:focus-visible {
+    transform: scale(1.12) rotate(-3deg);
+  }
+  .me-btn:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 4px;
+  }
+  .me-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(4px 6px 0 rgba(43, 36, 32, 0.3));
+  }
+  .me-bubble {
+    position: absolute;
+    left: 70%;
+    bottom: 100%;
+    margin-bottom: 0.4rem;
+    width: max-content;
+    max-width: 220px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 0.4rem 0.7rem;
+    font-family: var(--font-hand);
+    font-size: 1.25rem;
+    line-height: 1.1;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .me-bubble::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 100%;
+    border: 8px solid transparent;
+    border-top-color: var(--ink);
+  }
+
+  .shelf-track.has-open .book:not(.is-active)
+    opacity: 0.12;
   }
 
   /* The scroll anchor sits where the shelf has fully left. */

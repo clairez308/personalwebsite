@@ -26,8 +26,7 @@ export const site = {
   sections: [
     { id: "work", label: "work", stop: "01 things I built" },
     { id: "experience", label: "experience", stop: "02 places I've been" },
-    { id: "journal", label: "journal", stop: "03 notes to self" },
-    { id: "play", label: "play", stop: "04 off the clock" },
+    { id: "board", label: "board", stop: "03 notes & off the clock" },
     { id: "say-hi", label: "say hi", stop: "05 say hi" },
   ],
 

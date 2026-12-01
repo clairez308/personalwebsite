@@ -1,0 +1,352 @@
+---
+import { getCollection } from "astro:content";
+
+// The board: reflections and beyond-work, pinned to a corkboard. The film strip
+// sits to the left. Each click on "print" develops one polaroid and pins it on
+// top. Everything on the board can be dragged (corkboard.ts).
+const reflections = (await getCollection("reflections")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const notes = reflections.slice(0, 4).map((r) => r.data.title);
+
+const printSources = [
+  "/assets/hobbies/01-dance.jpg",
+  "/assets/hobbies/02-yoga.jpg",
+  "/assets/hobbies/03-volunteering.jpg",
+  "/assets/hobbies/04-snow.jpg",
+  "/assets/hobbies/05-travel.jpg",
+  "/assets/hobbies/06-paint.jpg",
+  "/assets/hobbies/07-cibc-volunteer.jpg",
+  "/assets/hobbies/08-hackthecoast.jpg",
+  "/assets/hobbies/09-pilates.jpg",
+  "/assets/field-notes/cibc-spark.jpg",
+  "/assets/field-notes/youcode-2026.jpg",
+];
+
+// Photos already pinned: [src, caption, x (%), y (px), tilt (deg), washi colour]
+const pinned: [string, string, number, number, number, string][] = [
+  ["/assets/hobbies/02-yoga.jpg", "yoga, every sunday", 6, 40, -4, "pink"],
+  ["/assets/hobbies/05-travel.jpg", "somewhere new", 36, 30, 3, "butter"],
+  ["/assets/hobbies/06-paint.jpg", "paint nights", 62, 70, -2, "sage"],
+  ["/assets/hobbies/08-hackthecoast.jpg", "hack the coast", 22, 300, 5, "blue"],
+  ["/assets/hobbies/04-snow.jpg", "winter", 54, 330, -6, "kraft"],
+];
+
+const stickers = [
+  { src: "/assets/graphics/star.svg", x: 3, y: 10, s: 46 },
+  { src: "/assets/graphics/heart.svg", x: 88, y: 18, s: 44 },
+  { src: "/assets/graphics/sun.svg", x: 47, y: 4, s: 42 },
+  { src: "/assets/graphics/plane.svg", x: 90, y: 60, s: 52 },
+  { src: "/assets/graphics/blossom.svg", x: 14, y: 78, s: 50 },
+  { src: "/assets/graphics/tomato.svg", x: 74, y: 88, s: 46 },
+  { src: "/assets/graphics/ticket.svg", x: 42, y: 84, s: 60 },
+  { src: "/assets/graphics/star.svg", x: 60, y: 14, s: 34 },
+];
+
+const tapes = ["pink", "butter", "sage", "blue", "kraft"];
+---
+
+<section id="board" class="board" aria-labelledby="board-title" data-board>
+  <div class="board-inner">
+    <header class="board-head">
+      <p class="board-kicker">board</p>
+      <h2 id="board-title" class="board-title">Notes, photos & <em>beyond work</em></h2>
+      <p class="board-lede">Move anything you like. Print a photo to pin it up.</p>
+    </header>
+
+    <div class="board-layout">
+      <aside class="film" aria-label="Film camera">
+        <img class="film-img" src="/assets/board/film.webp" alt="" loading="lazy" decoding="async" />
+        <button type="button" class="print-btn" data-print data-sources={JSON.stringify(printSources)}>
+          print a photo
+        </button>
+        <p class="print-count" data-print-count aria-live="polite">0 printed</p>
+      </aside>
+
+      <div class="cork" data-cork>
+        {
+          pinned.map(([src, caption, x, y, tilt, tape]) => (
+            <figure class="pin photo" data-drag style={`left:${x}%;top:${y}px;--r:${tilt}deg`}>
+              <span class={`washi washi-${tape}`} aria-hidden="true"></span>
+              <img src={src} alt={caption} loading="lazy" decoding="async" draggable="false" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))
+        }
+
+        <figure class="pin receipt" data-drag style="left:44%;top:300px;--r:-2deg">
+          <span class="washi washi-butter" aria-hidden="true"></span>
+          <img src="/assets/board/receipt.webp" alt="A Receiptify receipt of my most-played songs" draggable="false" />
+        </figure>
+
+        {
+          notes.map((title, i) => (
+            <div class={`pin note note-${(i % 3) + 1}`} data-drag style={`left:${[72, 3, 58, 30][i % 4]}%;top:${[210, 430, 470, 560][i % 4]}px;--r:${[4, -3, 2, -5][i % 4]}deg`}>
+              <span class={`washi washi-${tapes[i % tapes.length]}`} aria-hidden="true"></span>
+              <p>{title}</p>
+            </div>
+          ))
+        }
+
+        {
+          stickers.map((s) => (
+            <img class="pin sticker" data-drag src={s.src} alt="" width={s.s} height={s.s} draggable="false" style={`left:${s.x}%;top:${s.y}%;width:${s.s}px`} />
+          ))
+        }
+
+        <!-- Printed polaroids land here, on top of everything else. -->
+        <div class="printed" data-printed></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .board {
+    position: relative;
+    padding: 5rem clamp(1.25rem, 4vw, 3rem) 6rem;
+    background: var(--paper);
+    border-top: 6px solid var(--ink);
+    color: var(--ink);
+  }
+  .board-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .board-kicker {
+    display: inline-block;
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    transform: rotate(-1deg);
+  }
+  .board-title {
+    margin: 0.6rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 0.95;
+    text-shadow: 5px 5px 0 var(--butter);
+  }
+  .board-title em {
+    font-style: italic;
+  }
+  .board-lede {
+    margin: 0.7rem 0 0;
+    color: var(--ink-soft);
+  }
+
+  .board-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+
+  /* Film strip, left of the board. */
+  .film {
+    position: sticky;
+    top: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .film-img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    filter: drop-shadow(6px 8px 0 rgba(43, 36, 32, 0.25));
+  }
+  .print-btn {
+    padding: 0.7rem 1.2rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--pink, #ea5a8b);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .print-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .print-btn:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+  }
+  .print-count {
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+  }
+
+  /* The corkboard: a cork texture with a warm kraft edge. */
+  .cork {
+    position: relative;
+    height: 900px;
+    border: 14px solid #8a6038;
+    border-radius: 6px;
+    background-color: #c79a68;
+    background-image:
+      radial-gradient(rgba(60, 35, 15, 0.22) 1px, transparent 1.4px),
+      radial-gradient(rgba(255, 230, 190, 0.25) 1px, transparent 1.6px);
+    background-size: 7px 7px, 11px 13px;
+    background-position: 0 0, 3px 5px;
+    box-shadow: inset 0 0 40px rgba(60, 35, 15, 0.35), 0 12px 24px rgba(43, 36, 32, 0.2);
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* Anything on the board: drag it anywhere. */
+  .pin {
+    position: absolute;
+    margin: 0;
+    transform: rotate(var(--r, 0deg));
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: box-shadow 0.2s ease;
+    filter: drop-shadow(3px 5px 0 rgba(43, 36, 32, 0.28));
+  }
+  .pin.is-dragging {
+    cursor: grabbing;
+    filter: drop-shadow(8px 14px 6px rgba(43, 36, 32, 0.35));
+  }
+
+  /* Polaroid */
+  .photo {
+    padding: 10px 10px 36px;
+    background: #fbf7ee;
+    width: 200px;
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .photo figcaption {
+    margin-top: 0.5rem;
+    font-family: var(--font-hand);
+    font-size: 1.25rem;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  /* Receipt */
+  .receipt {
+    width: 210px;
+    background: transparent;
+  }
+  .receipt img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  /* Sticky notes */
+  .note {
+    width: 150px;
+    min-height: 120px;
+    padding: 1.1rem 0.9rem;
+    background: #fff3a6;
+    color: var(--ink);
+    box-shadow: 4px 6px 0 rgba(43, 36, 32, 0.25);
+  }
+  .note.note-2 {
+    background: #ffd3e0;
+  }
+  .note.note-3 {
+    background: #d6eef2;
+  }
+  .note p {
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .sticker {
+    width: auto;
+    height: auto;
+  }
+
+  /* Washi tape: a translucent strip across the top of an item. */
+  .washi {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 86px;
+    height: 26px;
+    margin-left: -43px;
+    opacity: 0.85;
+    transform: rotate(-4deg);
+    box-shadow: 0 1px 2px rgba(43, 36, 32, 0.15);
+    pointer-events: none;
+  }
+  .washi-pink {
+    background: repeating-linear-gradient(90deg, rgba(234, 90, 139, 0.8) 0 10px, rgba(255, 255, 255, 0.35) 10px 14px);
+  }
+  .washi-butter {
+    background: rgba(245, 216, 103, 0.8);
+  }
+  .washi-sage {
+    background: repeating-linear-gradient(45deg, rgba(154, 166, 122, 0.85) 0 6px, rgba(255, 255, 255, 0.3) 6px 9px);
+  }
+  .washi-blue {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 2px, transparent 2.5px) 0 0 / 9px 9px, rgba(47, 95, 208, 0.75);
+  }
+  .washi-kraft {
+    background: rgba(185, 139, 94, 0.85);
+  }
+
+  /* Printed polaroid: slides out of the film and lands on the board. */
+  .printed .photo {
+    animation: print-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes print-in {
+    0% {
+      opacity: 0;
+      transform: translate(-260px, -40px) rotate(-14deg) scale(0.5);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: rotate(var(--r, 0deg));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .board-layout {
+      grid-template-columns: 1fr;
+    }
+    .film {
+      position: relative;
+      top: 0;
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .film-img {
+      max-width: 150px;
+    }
+    .cork {
+      height: 1000px;
+    }
+  }
+</style>
