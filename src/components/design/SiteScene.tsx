@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./design.css";
 import Board from "./Board";
 import Contact from "./Contact";
+import SmiskiGuide from "./SmiskiGuide";
 
 // Port of design/Site.dc.html: nav, hero, the star reveal into Projects (a
 // bookshelf with a 3D book), Experiences (a flip grid) and the thank-you letter.
@@ -25,6 +26,7 @@ export type Book = {
 };
 
 export type Experience = {
+  logo: string;
   org: string;
   orgFull: string;
   role: string;
@@ -199,6 +201,16 @@ export default function SiteScene({ books, experiences }: Props) {
   const goHi = () => window.scrollTo({ top: track2Top + range2 * 0.96, behavior: "smooth" });
 
   const expX = 100 * (1 - t3);
+
+  // The Smiski guide: by the projects shelf, then it glides to the top left of
+  // the experiences page as the scroll moves between them.
+  const guideSize = 130 * sc;
+  const toPx = (sx: number, sy: number): [number, number] => [W / 2 + (sx - 720) * sc, H / 2 + (sy - 418) * sc];
+  const [gpx, gpy] = toPx(1440 - 26 - 130, 836 - 14 - 130);
+  const [gex, gey] = toPx(-6, 8);
+  const ge = ease(t3);
+  const guideX = gpx + (gex - gpx) * ge;
+  const guideY = gpy + (gey - gpy) * ge - Math.sin(Math.PI * ge) * 110 * sc;
   const pjX = -100 * t3;
 
   return (
@@ -279,7 +291,7 @@ export default function SiteScene({ books, experiences }: Props) {
                 <p className="label-box">projects</p>
                 <h2 className="section-title">Cool projects <em>I&apos;ve built</em></h2>
               </div>
-              <p style={{ position: "absolute", right: 320, top: 128, margin: 0, fontFamily: "Caveat, cursive", fontSize: 26, color: COBALT, transform: "rotate(-4deg)" }}>scroll to browse, click to open →</p>
+              <p style={{ position: "absolute", right: 60, top: 96, margin: 0, fontFamily: "Caveat, cursive", fontSize: 26, color: COBALT, transform: "rotate(-4deg)" }}>scroll to browse, click to open →</p>
 
               {/* bookshelf */}
               <div style={{ position: "absolute", left: 170, top: 192, width: 1100, height: 430, borderRadius: 6, background: "repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 11px), linear-gradient(180deg, #7d5133, #5a3721)", boxShadow: "12px 14px 0 rgba(43,36,32,.3), inset 0 2px 0 rgba(255,220,180,.25)" }}>
@@ -304,7 +316,7 @@ export default function SiteScene({ books, experiences }: Props) {
                           <span style={{ position: "absolute", left: 6, right: 6, top: 16, height: 3, background: band, boxShadow: `0 6px 0 ${band}` }} />
                           <span style={{ position: "absolute", left: 6, right: 6, bottom: 22, height: 3, background: band, boxShadow: `0 -6px 0 ${band}` }} />
                           <span style={{ position: "absolute", left: 0, right: 0, top: 36, textAlign: "center", fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700 }}>{b.ver}</span>
-                          <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%) rotate(180deg)", writingMode: "vertical-rl", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 22, letterSpacing: ".04em", textTransform: "uppercase", whiteSpace: "nowrap" }}>{b.spine}</span>
+                          <span style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%) rotate(180deg)", writingMode: "vertical-rl", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 18, letterSpacing: ".03em", textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxHeight: b.h - 84 }}>{b.spine}</span>
                           <span style={{ position: "absolute", left: "50%", top: -46, transform: "translateX(-50%) rotate(-4deg)", whiteSpace: "nowrap", fontFamily: "Caveat, cursive", fontSize: 22, color: BUTTER, opacity: on && !isOpen ? 1 : 0, transition: "opacity .3s" }}>open me ↓</span>
                         </button>
                       );
@@ -322,9 +334,6 @@ export default function SiteScene({ books, experiences }: Props) {
                   <p style={{ margin: "4px 0 0", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 34, lineHeight: 1 }}>{cur.title} <em style={{ fontSize: 22, fontWeight: 600, color: "#4a3f38" }}>— {cur.kicker}</em></p>
                 </div>
                 <button type="button" onClick={() => openBook(idx)} className="open-btn">open the book</button>
-              </div>
-              <div style={{ position: "absolute", right: 26, bottom: 14, transform: "rotate(10deg)" }}>
-                <img src="/design/stickers/s-goldfish.png" alt="Goldfish sticker" style={{ display: "block", width: 120, height: "auto", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
               </div>
 
               {/* 3D open book */}
@@ -381,19 +390,19 @@ export default function SiteScene({ books, experiences }: Props) {
             <path d={starPath} fill="none" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
           </svg>
 
+          <SmiskiGuide x={guideX} y={guideY} size={guideSize} visible={t1 > 0.6} />
+
           {/* PAGE 03: EXPERIENCE (pushes in from the right) */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#e7ecf6", backgroundImage: GRID, backgroundSize: "30px 30px", transform: `translateX(${expX.toFixed(2)}%)`, boxShadow: `-18px 0 0 ${INK}, -40px 0 60px rgba(43,36,32,.35)`, visibility: t3 > 0 ? "visible" : "hidden" }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
               <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: `1.5px solid ${INK}`, fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em" }}>
                 <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span><span>PG. 03 — EXPERIENCE</span>
               </div>
-              <img src="/design/stickers/s-goldfish.png" alt="Goldfish sticker" style={{ position: "absolute", left: 30, top: 44, width: 120, height: "auto", transform: "rotate(-12deg)", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
               <div style={{ position: "absolute", left: 150, top: 62 }}>
                 <p className="label-box">experiences</p>
                 <h2 className="section-title big">Places <em>I&apos;ve been</em></h2>
                 <p style={{ margin: "10px 0 0", fontSize: 16 }}>Work, leadership and community roles. Hover a card to flip it.</p>
               </div>
-              <img src="/design/stickers/w-butterflies.png" alt="" style={{ position: "absolute", right: 150, top: 120, width: 230, height: "auto", transform: "rotate(4deg)" }} />
               <div role="tablist" aria-label="Filter experiences" style={{ position: "absolute", left: 150, top: 238, display: "flex", gap: 10 }}>
                 {([["featured", "Featured"], ["all", "All"]] as const).map(([id, label]) => {
                   const on = tab === id;
@@ -402,28 +411,24 @@ export default function SiteScene({ books, experiences }: Props) {
                   );
                 })}
               </div>
-              <div style={{ position: "absolute", left: 150, right: 150, top: 284, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: PAPER }}>
+              <div style={{ position: "absolute", left: 110, right: 110, top: 284, display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
                 {experienceItems.map((it) => (
-                  <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 16px 18px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10 }}>
-                    <div className="ex-flip" style={{ height: 132 }}>
+                  <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 14px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
+                    <div className="ex-flip" style={{ height: 130 }}>
                       <div className="ex-face" style={{ position: "absolute", inset: 0, boxSizing: "border-box", border: `2.5px solid ${INK}`, borderRadius: 16, background: it.tile, boxShadow: `5px 5px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                        <div style={{ width: "70%", height: "62%", borderRadius: 12, background: PAPER_LIGHT, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, textAlign: "center", padding: "0 8px", boxSizing: "border-box" }}>
-                          <span style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 21, lineHeight: 1 }}>{it.org}</span>
-                          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: ".2em", textTransform: "uppercase" }}>{it.tags[0]}</span>
-                        </div>
-                        {it.badge && <span style={{ position: "absolute", right: 10, top: 10, padding: "2px 9px", border: `2px solid ${INK}`, borderRadius: 999, background: PAPER_LIGHT, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 11 }}>{it.badge}</span>}
+                        <div className="logo-box"><img src={it.logo} alt={`${it.org} logo`} /></div>
+                        {it.badge && <span className="ex-badge">{it.badge}</span>}
                       </div>
                       <div className="ex-face ex-back" style={{ position: "absolute", inset: 0, boxSizing: "border-box", padding: "14px 16px", border: `2.5px solid ${INK}`, borderRadius: 16, background: PAPER_LIGHT, boxShadow: `5px 5px 0 ${INK}`, display: "flex", alignItems: "center" }}>
-                        <p style={{ margin: 0, fontFamily: "Fraunces, Georgia, serif", fontStyle: "italic", fontSize: 15, lineHeight: 1.3 }}>{it.back}</p>
+                        <p className="ex-back-text">{it.back}</p>
                       </div>
                     </div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                      <h3 style={{ margin: 0, fontWeight: 700, fontSize: 15, lineHeight: 1.2 }}>{it.role}</h3>
-                      <span style={{ flex: "0 0 auto", fontFamily: "Fraunces, Georgia, serif", fontSize: 13 }}>{it.dates}</span>
+                    <div className="ex-meta">
+                      <h3 className="ex-role">{it.role}</h3>
+                      <span className="ex-dates">{it.dates}</span>
                     </div>
-                    <p style={{ margin: "-4px 0 0", fontFamily: "Fraunces, Georgia, serif", fontSize: 15 }}>{it.orgFull}</p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                      {it.tags.map((t) => <span key={t} className="tag-pill">{t}</span>)}
+                      {it.tags.slice(0, 2).map((t) => <span key={t} className="tag-pill">{t}</span>)}
                     </div>
                   </div>
                 ))}

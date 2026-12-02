@@ -1,5 +1,4 @@
 ---
-import Footer from "../components/Footer.astro";
 import ClickSparkLayer from "../components/ClickSparkLayer.tsx";
 // Tokens, fonts, Tailwind utilities and grain. The legacy global.css still
 // styles the Atlas case study; it's removed piece by piece in later phases.
@@ -53,7 +52,6 @@ const ogImage = new URL("/og.png", site.url).href;
 
     <slot />
 
-    <Footer />
 
     <button type="button" class="to-top" data-to-top aria-label="Back to top">↑</button>
 

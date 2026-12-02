@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Postcard from "../components/Postcard.astro";
 import Loader from "../components/Loader.astro";
 import SiteScene from "../components/design/SiteScene.tsx";
 import { getReleases } from "../lib/releases";
@@ -21,6 +20,10 @@ const SPINE: Record<string, { bg: string; fg: string; w: number; h: number }> = 
   sustainabite: { bg: "#2f5a3a", fg: "#f6f0e4", w: 84, h: 340 },
 };
 const FALLBACK = { bg: "#2b2420", fg: "#f6f0e4", w: 70, h: 300 };
+const SHORT: Record<string, string> = { "cell-safe": "Cell-Safe", "emissions-analytics": "Emissions", soma: "SOMA", "shop-a-sketch": "Shop-A-Sketch", atlas: "Atlas", "pilates-website": "UBC Pilates", "gaming-behaviour": "Gaming", sustainabite: "SustainABite" };
+const shortSpine = (id: string, title: string) => SHORT[id] ?? title;
+// Cut at a word boundary so the back of a card always fits.
+const truncate = (text: string, max: number) => (text.length <= max ? text : text.slice(0, text.lastIndexOf(" ", max - 1)) + "…");
 
 const releases = [...(await getReleases())].reverse();
 const books: Book[] = releases.map((r) => {
@@ -31,7 +34,7 @@ const books: Book[] = releases.map((r) => {
     return {
       ver: r.version,
       title: r.title,
-      spine: r.title,
+      spine: shortSpine("atlas", r.title),
       year,
       event: c.result ?? r.period,
       kicker: c.description.split(". ")[0],
@@ -46,7 +49,7 @@ const books: Book[] = releases.map((r) => {
   return {
     ver: r.version,
     title: d.title,
-    spine: d.title,
+    spine: shortSpine(r.project!.id, d.title),
     year,
     event: d.result ?? d.period,
     kicker: d.oneLiner ?? d.description?.split(". ")[0] ?? "",
@@ -71,7 +74,8 @@ const experiences: Experience[] = entries.map((entry) => {
     tile: TILE[e.category],
     tags: [e.category, ...(e.featured ? ["featured"] : [])],
     featured: e.featured,
-    back: e.summary,
+    back: truncate(e.summary, 170),
+    logo: e.logo,
   };
 });
 ---
@@ -80,7 +84,6 @@ const experiences: Experience[] = entries.map((entry) => {
   <Loader />
   <main>
     <SiteScene client:only="react" books={books} experiences={experiences} />
-    <Postcard />
   </main>
   <script>
     import "../scripts/home.ts";

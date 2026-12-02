@@ -2,7 +2,12 @@
 // window. Keys are read from the document, so no input is needed.
 
 const WORD = "larp";
-const STICKERS: string[] = JSON.parse(document.getElementById("sticker-list")?.textContent ?? "[]");
+const STICKERS: string[] = [
+  "/design/stickers/s-blueberries.png", "/design/stickers/s-cherries.png", "/design/stickers/s-gold-star.png",
+  "/design/stickers/s-goldfish.png", "/design/stickers/s-lantern.png", "/design/stickers/s-olive.png",
+  "/design/stickers/s-popsicle.png", "/design/stickers/s-strawberry.png", "/design/stickers/s-matcha.png",
+  "/design/stickers/s-croissant.png",
+];
 
 let typed = "";
 
@@ -25,6 +30,8 @@ const rain = () => {
     document.body.appendChild(img);
   }
 };
+
+window.addEventListener("guide:rain", rain);
 
 document.addEventListener("keydown", (event) => {
   if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return;
