@@ -218,7 +218,7 @@ export default function SiteScene({ books, experiences }: Props) {
       {/* Global nav */}
       <nav className="st-nav" aria-label="Main">
         <button type="button" onClick={() => go(0)} aria-label="Back to top" className="st-star">
-          <img src="/site-art/stickers/s-gold-star.png" alt="" aria-hidden="true" />
+          <img src="/site-art/stickers/s-denim-star.png" alt="" aria-hidden="true" />
         </button>
         <div className="st-links">
           <button type="button" onClick={() => go(0.26)}>work</button>
@@ -271,12 +271,10 @@ export default function SiteScene({ books, experiences }: Props) {
                     <span style={{ fontFamily: "Caveat, cursive", fontSize: 26, color: COBALT, transform: "rotate(-4deg)" }}>hi, nice to meet you!</span>
                   </div>
                 </div>
-                <span style={{ position: "absolute", right: 58, bottom: 40, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: ".2em" }}>PG. 01</span>
               </div>
             </div>
             <button type="button" onClick={() => go(0.26)} className="scroll-cta">
-              <img src="/site-art/stickers/s-gold-star.png" alt="" aria-hidden="true" />
-              <span>Scroll to learn more</span>
+              <span> ⭐ Scroll to learn more</span>
               <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke={PAPER} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" /></svg>
             </button>
           </div>
@@ -285,7 +283,7 @@ export default function SiteScene({ books, experiences }: Props) {
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#efe4cf", backgroundImage: "linear-gradient(rgba(43,36,32,.1) 1px, transparent 1px)", backgroundSize: "100% 32px", clipPath: starClip, transform: `translateX(${pjX.toFixed(2)}%)`, filter: `brightness(${(1 - 0.18 * t3).toFixed(3)})`, visibility: t1 > 0 && t3 < 1 ? "visible" : "hidden" }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
               <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: `1.5px solid ${INK}`, fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em" }}>
-                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span><span>PG. 02 — PROJECTS</span>
+                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
               </div>
               <div style={{ position: "absolute", left: 64, top: 62 }}>
                 <p className="label-box">projects</p>
@@ -396,12 +394,12 @@ export default function SiteScene({ books, experiences }: Props) {
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#e7ecf6", backgroundImage: GRID, backgroundSize: "30px 30px", transform: `translateX(${expX.toFixed(2)}%)`, boxShadow: `-18px 0 0 ${INK}, -40px 0 60px rgba(43,36,32,.35)`, visibility: t3 > 0 ? "visible" : "hidden" }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
               <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: `1.5px solid ${INK}`, fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em" }}>
-                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span><span>PG. 03 — EXPERIENCE</span>
+                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
               </div>
               <div style={{ position: "absolute", left: 150, top: 62 }}>
                 <p className="label-box">experiences</p>
                 <h2 className="section-title big">Places <em>I&apos;ve been</em></h2>
-                <p style={{ margin: "10px 0 0", fontSize: 16 }}>Work, leadership and community roles. Hover a card to flip it.</p>
+                <p style={{ margin: "10px 0 0", fontSize: 16 }}>Check out my work, experiences, & communities I've been a part of! Hover to discover more. </p>
               </div>
               <div role="tablist" aria-label="Filter experiences" style={{ position: "absolute", left: 150, top: 238, display: "flex", gap: 10 }}>
                 {([["featured", "Featured"], ["all", "All"]] as const).map(([id, label]) => {
@@ -464,7 +462,7 @@ export default function SiteScene({ books, experiences }: Props) {
           <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
             <div style={{ position: "absolute", inset: 0, opacity: pageOp }}>
               <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: "1.5px solid rgba(246,240,228,.6)", fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em", color: PAPER }}>
-                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span><span>PG. 05 — SAY HI</span>
+                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
               </div>
               <h2 style={{ position: "absolute", left: 0, right: 0, top: 52, margin: 0, textAlign: "center", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontStyle: "italic", fontSize: 64, color: PAPER, textShadow: `5px 5px 0 ${INK}` }}>thanks for reading</h2>
             </div>

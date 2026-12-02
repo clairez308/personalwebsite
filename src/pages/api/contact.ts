@@ -62,7 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
         to: [to],
         reply_to: email,
         subject: `postcard from ${name}`,
-        text: `${message}\n\n— ${name} <${email}>\nstamp: ${input.stamp}`,
+        text: `${message}\n\n-${name} <${email}>\nstamp: ${input.stamp}`,
       }),
     });
     if (!res.ok) {

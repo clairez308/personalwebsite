@@ -163,7 +163,7 @@
 /* The corkboard. */
 .cb {
   position: relative;
-  height: 1040px;
+  height: 860px;
   box-sizing: border-box;
   background: #c79a68 url(/site-art/textures/corkboard-WATERMARKED-replace-with-licensed.jpg) center / 100% 100% no-repeat;
   box-shadow: 7px 8px 0 #2b2420;
@@ -255,6 +255,13 @@
     font-size: 56px;
   }
   .cb {
-    height: 1100px;
+    height: 980px;
   }
+}
+
+/* The board is laid out at 1440px and scaled to fit. */
+.board-fit {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }

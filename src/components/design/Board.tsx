@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import boardItems from "./data/board-items.json";
 import libJson from "./data/board-lib.json";
 import queueJson from "./data/board-queue.json";
@@ -51,6 +51,24 @@ export default function Board() {
   const [ghost, setGhost] = useState<Ghost | null>(null);
 
   const boardRef = useRef<HTMLDivElement>(null);
+  // The board is laid out at the design's 1440px width and scaled down to fit,
+  // the same way the projects and experiences scenes scale.
+  const fitRef = useRef<HTMLDivElement>(null);
+  const designRef = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState({ s: 1, h: 0 });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const outer = fitRef.current;
+      const design = designRef.current;
+      if (!outer || !design) return;
+      const wide = window.innerWidth >= 900;
+      const s = wide ? Math.min(1, outer.clientWidth / 1440) : 1;
+      setFit({ s, h: design.offsetHeight * s });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
   const zRef = useRef(40);
   const uidRef = useRef(0);
   const dragRef = useRef<{ el: HTMLElement; x: number; y: number; tx: number; ty: number; k: number } | null>(null);
@@ -198,6 +216,8 @@ export default function Board() {
 
   return (
     <section id="board" className="board" aria-labelledby="board-title">
+      <div ref={fitRef} className="board-fit" style={{ height: fit.h || undefined }}>
+      <div ref={designRef} className="board-design" style={{ transform: `scale(${fit.s})`, transformOrigin: "top left", width: 1440 }}>
       <div className="board-inner">
         <div className="board-head">
           <div>
@@ -299,6 +319,8 @@ export default function Board() {
             </div>
           </div>
         </div>
+      </div>
+      </div>
       </div>
 
       {ghost && (
