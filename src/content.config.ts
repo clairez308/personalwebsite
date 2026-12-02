@@ -20,7 +20,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     url: z.url(),
-    // Real, sortable date this shipped (its "release date") -drives both
+    // Real, sortable date this shipped (its "release date") — drives both
     // display order and the version number assigned in index.astro.
     date: z.coerce.date(),
     // Free-text display version of the same date ("Jun 2025 – Present").
@@ -171,7 +171,7 @@ const caseStudies = defineCollection({
   }),
 });
 
-// A personal, dated note about an event, project, or moment -written as a
+// A personal, dated note about an event, project, or moment — written as a
 // short story rather than a bullet, with any number of photos. The
 // reflection itself is the markdown body of the file, not a frontmatter
 // field, so writing one just means writing a normal note.
