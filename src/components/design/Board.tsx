@@ -211,7 +211,7 @@ export default function Board() {
           {/* Photo booth (from your reference) */}
           <aside className="booth">
             <div className="booth-frame">
-              <img src="/design/textures/photo-booth.png" alt="Photo booth" className="booth-img" />
+              <img src="/site-art/textures/photo-booth.png" alt="Photo booth" className="booth-img" />
               <div className="booth-slot">
                 {printImg && (
                   <button

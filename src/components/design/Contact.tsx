@@ -13,8 +13,8 @@ const SWATCHES = [
   { hex: "#f5d867", name: "butter" },
   { hex: "#e88fb0", name: "pink" },
 ];
-const PUZZLES = ["/design/games/puzzle-hike.jpg", "/design/games/puzzle-jumpstart.jpg", "/design/games/puzzle-pmc.jpg"];
-const LINEART = "/design/games/colouring-lineart-hike.png";
+const PUZZLES = ["/site-art/games/puzzle-hike.jpg", "/site-art/games/puzzle-jumpstart.jpg", "/site-art/games/puzzle-pmc.jpg"];
+const LINEART = "/site-art/games/colouring-lineart-hike.png";
 const COLS = 4;
 const ROWS = 3;
 const PW = 120;
@@ -283,19 +283,19 @@ export default function Contact() {
               <p className="play-note">before you go, play some games ↓</p>
               <div className="play-row">
                 <button type="button" className="cz-play rot-l" onClick={() => { setColourOpen(true); }}>
-                  <img src="/design/stickers/s-blue-flower.png" alt="" />
+                  <img src="/site-art/stickers/s-blue-flower.png" alt="" />
                   <span className="play-text"><span className="play-kicker">ACTIVITY 01</span><span className="play-title">open the colouring book</span></span>
                 </button>
                 <button type="button" className="cz-play rot-r" onClick={openPuzzle}>
-                  <img src="/design/stickers/s-green-star.png" alt="" />
+                  <img src="/site-art/stickers/s-green-star.png" alt="" />
                   <span className="play-text"><span className="play-kicker">ACTIVITY 02</span><span className="play-title">piece together a memory</span></span>
                 </button>
               </div>
             </div>
             <div className="sway-wrap">
               <div className="sway">
-                <img src="/design/photos/sticker-claire-meimei.png" alt="Claire with Mei Mei the bunny" />
-                <img className="gold-star" src="/design/stickers/s-gold-star.png" alt="" />
+                <img src="/site-art/photos/sticker-claire-meimei.png" alt="Claire with Mei Mei the bunny" />
+                <img className="gold-star" src="/site-art/stickers/s-gold-star.png" alt="" />
               </div>
             </div>
           </div>
@@ -366,8 +366,8 @@ export default function Contact() {
             ))}
             {solved && (
               <div className="solved">
-                <img src="/design/stickers/s-gold-star.png" alt="" style={{ width: 60, transform: "rotate(-12deg)" }} />
-                <img src="/design/stickers/s-gold-star.png" alt="" style={{ width: 44, transform: "rotate(10deg)" }} />
+                <img src="/site-art/stickers/s-gold-star.png" alt="" style={{ width: 60, transform: "rotate(-12deg)" }} />
+                <img src="/site-art/stickers/s-gold-star.png" alt="" style={{ width: 44, transform: "rotate(10deg)" }} />
                 <p>you pieced it together!</p>
                 <p className="solved-sub">try the next memory ↑</p>
               </div>

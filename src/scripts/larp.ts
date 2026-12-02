@@ -3,10 +3,10 @@
 
 const WORD = "larp";
 const STICKERS: string[] = [
-  "/design/stickers/s-blueberries.png", "/design/stickers/s-cherries.png", "/design/stickers/s-gold-star.png",
-  "/design/stickers/s-goldfish.png", "/design/stickers/s-lantern.png", "/design/stickers/s-olive.png",
-  "/design/stickers/s-popsicle.png", "/design/stickers/s-strawberry.png", "/design/stickers/s-matcha.png",
-  "/design/stickers/s-croissant.png",
+  "/site-art/stickers/s-blueberries.png", "/site-art/stickers/s-cherries.png", "/site-art/stickers/s-gold-star.png",
+  "/site-art/stickers/s-goldfish.png", "/site-art/stickers/s-lantern.png", "/site-art/stickers/s-olive.png",
+  "/site-art/stickers/s-popsicle.png", "/site-art/stickers/s-strawberry.png", "/site-art/stickers/s-matcha.png",
+  "/site-art/stickers/s-croissant.png",
 ];
 
 let typed = "";

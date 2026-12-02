@@ -218,7 +218,7 @@ export default function SiteScene({ books, experiences }: Props) {
       {/* Global nav */}
       <nav className="st-nav" aria-label="Main">
         <button type="button" onClick={() => go(0)} aria-label="Back to top" className="st-star">
-          <img src="/design/stickers/s-gold-star.png" alt="" aria-hidden="true" />
+          <img src="/site-art/stickers/s-gold-star.png" alt="" aria-hidden="true" />
         </button>
         <div className="st-links">
           <button type="button" onClick={() => go(0.26)}>work</button>
@@ -245,17 +245,17 @@ export default function SiteScene({ books, experiences }: Props) {
               </div>
               {/* collage (moves faster: parallax) */}
               <div style={{ position: "absolute", left: 0, top: 0, width: 677, height: 816, transform: `translateY(${(-90 * s1).toFixed(1)}px)` }}>
-                <img src="/design/textures/crumpled-grid-paper.jpg" alt="" style={{ position: "absolute", left: "14%", top: 40, width: "70%", height: 560, objectFit: "cover", transform: "rotate(-6deg)", boxShadow: "5px 7px 0 rgba(43,36,32,.18)" }} />
-                <img src="/design/textures/torn-blue-paper.png" alt="" style={{ position: "absolute", left: "6%", top: 100, width: "82%", height: 660, objectFit: "cover", objectPosition: "50% 0", filter: "drop-shadow(5px 7px 0 rgba(43,36,32,.2))" }} />
+                <img src="/site-art/textures/crumpled-grid-paper.jpg" alt="" style={{ position: "absolute", left: "14%", top: 40, width: "70%", height: 560, objectFit: "cover", transform: "rotate(-6deg)", boxShadow: "5px 7px 0 rgba(43,36,32,.18)" }} />
+                <img src="/site-art/textures/torn-blue-paper.png" alt="" style={{ position: "absolute", left: "6%", top: 100, width: "82%", height: 660, objectFit: "cover", objectPosition: "50% 0", filter: "drop-shadow(5px 7px 0 rgba(43,36,32,.2))" }} />
                 <p style={{ position: "absolute", left: "11%", top: 148, margin: 0, display: "flex", alignItems: "center", gap: 8, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 13, letterSpacing: ".14em", color: PAPER }}>
                   <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#e04a2c" }} />REC 00:20:26
                 </p>
-                <img src="/design/photos/claire-cutout.png" alt="Claire Zhang" style={{ position: "absolute", left: 81, bottom: 0, height: 660, width: "auto", filter: "drop-shadow(8px 10px 0 rgba(43,36,32,.35))" }} />
-                <img src="/design/stickers/w-yellow-dots.png" alt="" style={{ position: "absolute", left: "2%", top: 86, width: 150, height: "auto", transform: "rotate(-12deg)", zIndex: 4 }} />
-                <img src="/design/stickers/w-sage-gingham.png" alt="" style={{ position: "absolute", left: "74%", top: 84, width: 150, height: "auto", transform: "rotate(9deg)", zIndex: 4 }} />
-                <img src="/design/stickers/a-red-numbers.png" alt="" style={{ position: "absolute", left: "0%", bottom: 60, width: 190, height: "auto", transform: "rotate(-7deg)", zIndex: 4, filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
-                <img src="/design/stickers/s-cherries.png" alt="" style={{ position: "absolute", left: "18%", bottom: 96, width: 72, height: "auto", transform: "rotate(8deg)", zIndex: 5, filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
-                <img src="/design/stickers/s-gold-star.png" alt="" aria-hidden="true" style={{ position: "absolute", left: "82%", top: 300, width: 70, height: "auto", transform: "rotate(14deg)", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
+                <img src="/site-art/photos/claire-cutout.png" alt="Claire Zhang" style={{ position: "absolute", left: 81, bottom: 0, height: 660, width: "auto", filter: "drop-shadow(8px 10px 0 rgba(43,36,32,.35))" }} />
+                <img src="/site-art/stickers/w-yellow-dots.png" alt="" style={{ position: "absolute", left: "2%", top: 86, width: 150, height: "auto", transform: "rotate(-12deg)", zIndex: 4 }} />
+                <img src="/site-art/stickers/w-sage-gingham.png" alt="" style={{ position: "absolute", left: "74%", top: 84, width: 150, height: "auto", transform: "rotate(9deg)", zIndex: 4 }} />
+                <img src="/site-art/stickers/a-red-numbers.png" alt="" style={{ position: "absolute", left: "0%", bottom: 60, width: 190, height: "auto", transform: "rotate(-7deg)", zIndex: 4, filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
+                <img src="/site-art/stickers/s-cherries.png" alt="" style={{ position: "absolute", left: "18%", bottom: 96, width: 72, height: "auto", transform: "rotate(8deg)", zIndex: 5, filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
+                <img src="/site-art/stickers/s-gold-star.png" alt="" aria-hidden="true" style={{ position: "absolute", left: "82%", top: 300, width: 70, height: "auto", transform: "rotate(14deg)", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
               </div>
               {/* text (moves slower) */}
               <div style={{ position: "absolute", left: 707, top: 0, right: 0, height: 816, display: "flex", flexDirection: "column", justifyContent: "center", boxSizing: "border-box", padding: "60px 115px 60px 0", transform: `translateY(${(-25 * s1).toFixed(1)}px)` }}>
@@ -275,7 +275,7 @@ export default function SiteScene({ books, experiences }: Props) {
               </div>
             </div>
             <button type="button" onClick={() => go(0.26)} className="scroll-cta">
-              <img src="/design/stickers/s-gold-star.png" alt="" aria-hidden="true" />
+              <img src="/site-art/stickers/s-gold-star.png" alt="" aria-hidden="true" />
               <span>Scroll to learn more</span>
               <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke={PAPER} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" /></svg>
             </button>
@@ -298,7 +298,7 @@ export default function SiteScene({ books, experiences }: Props) {
                 <div style={{ position: "absolute", left: 22, right: 22, top: 22, bottom: 38, background: "linear-gradient(180deg, #2c1a10, #3d2517 60%, #2a180e)", boxShadow: "inset 0 22px 30px rgba(0,0,0,.55), inset 0 -8px 14px rgba(0,0,0,.45)" }}>
                   <div style={{ position: "absolute", left: 22, right: 22, bottom: 0, height: 364, display: "flex", alignItems: "flex-end", gap: 4 }}>
                     <div style={{ flex: "0 0 auto", alignSelf: "flex-end", marginRight: 14 }}>
-                      <img src="/design/stickers/s-lantern.png" alt="" style={{ display: "block", width: 96, height: "auto", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
+                      <img src="/site-art/stickers/s-lantern.png" alt="" style={{ display: "block", width: 96, height: "auto", filter: "drop-shadow(2px 4px 2px rgba(43,36,32,.35))" }} />
                     </div>
                     {books.map((b, i) => {
                       const on = i === idx;
@@ -470,11 +470,11 @@ export default function SiteScene({ books, experiences }: Props) {
             </div>
             {/* paper ball */}
             <div style={{ position: "absolute", left: 620, top: 360, width: 200, height: 200, transform: `translateY(${ballY}px) rotate(${ballRot}deg) scale(${ballS})`, opacity: Number(ballOp), filter: "drop-shadow(8px 12px 0 rgba(20,20,40,.35))" }}>
-              <div style={{ width: "100%", height: "100%", background: "url(/design/textures/crumpled-grid-paper.jpg) center / 340px auto", clipPath: "polygon(50% 2%, 66% 6%, 80% 12%, 92% 26%, 97% 44%, 95% 60%, 90% 76%, 78% 88%, 62% 96%, 46% 98%, 30% 93%, 16% 83%, 6% 68%, 3% 50%, 7% 32%, 17% 17%, 32% 7%)", boxShadow: "inset -18px -22px 40px rgba(43,36,32,.35), inset 14px 12px 30px rgba(255,255,255,.4)" }} />
+              <div style={{ width: "100%", height: "100%", background: "url(/site-art/textures/crumpled-grid-paper.jpg) center / 340px auto", clipPath: "polygon(50% 2%, 66% 6%, 80% 12%, 92% 26%, 97% 44%, 95% 60%, 90% 76%, 78% 88%, 62% 96%, 46% 98%, 30% 93%, 16% 83%, 6% 68%, 3% 50%, 7% 32%, 17% 17%, 32% 7%)", boxShadow: "inset -18px -22px 40px rgba(43,36,32,.35), inset 14px 12px 30px rgba(255,255,255,.4)" }} />
             </div>
             {/* letter */}
             <div style={{ position: "absolute", left: 430, top: 150, width: 580, height: 640, transform: `rotate(${letRot}deg) scale(${letS})`, opacity: Number(letOp), clipPath: letClip }}>
-              <div style={{ position: "absolute", inset: 0, boxSizing: "border-box", padding: "46px 52px 40px 74px", background: `${PAPER_LIGHT} url(/design/textures/crumpled-grid-paper.jpg) center / cover`, color: INK, fontFamily: "Caveat, cursive", fontSize: 26, lineHeight: "34px", boxShadow: "12px 14px 0 rgba(20,20,40,.35)" }}>
+              <div style={{ position: "absolute", inset: 0, boxSizing: "border-box", padding: "46px 52px 40px 74px", background: `${PAPER_LIGHT} url(/site-art/textures/crumpled-grid-paper.jpg) center / cover`, color: INK, fontFamily: "Caveat, cursive", fontSize: 26, lineHeight: "34px", boxShadow: "12px 14px 0 rgba(20,20,40,.35)" }}>
                 <p style={{ margin: 0 }}>Hi there,</p>
                 <p style={{ margin: "34px 0 0" }}>Thank you for flipping through this little issue of me. The books on the shelf, the photos on the board and the places I&apos;ve been are all pieces of how I like to work: curious, hands-on, and always making something.</p>
                 <p style={{ margin: "34px 0 0" }}>I&apos;m a CS student at UBC who wants to build products people genuinely love using. If anything here sparked an idea, a question or a coffee chat, I&apos;d love to hear from you.</p>
@@ -486,7 +486,7 @@ export default function SiteScene({ books, experiences }: Props) {
                   <a href="/Claire_Zhang_Resume.pdf" target="_blank" rel="noopener" className="letter-link">résumé ↗</a>
                 </div>
               </div>
-              <img src="/design/stickers/w-yellow-dots.png" alt="" style={{ position: "absolute", left: 215, top: -22, width: 150, height: "auto", transform: "rotate(-3deg)" }} />
+              <img src="/site-art/stickers/w-yellow-dots.png" alt="" style={{ position: "absolute", left: 215, top: -22, width: 150, height: "auto", transform: "rotate(-3deg)" }} />
             </div>
           </div>
         </div>

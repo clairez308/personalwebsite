@@ -30,3 +30,4 @@ BUILD_JOURNAL_SPEC.md
 .env.local
 .env*.local
 .vercel
+public/claire-portfolio-design/

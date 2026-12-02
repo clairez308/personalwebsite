@@ -23,7 +23,7 @@ export default function SmiskiGuide({ x, y, size, visible }: Props) {
     <div className="guide" style={{ left: x, top: y, width: size, visibility: visible ? "visible" : "hidden", pointerEvents: visible ? "auto" : "none" }}>
       {index >= 0 && <div role="status" className="guide-bubble">{MESSAGES[index]}</div>}
       <button type="button" onClick={click} aria-label="Say something" className="guide-btn">
-        <img src="/design/stickers/smiski-reading.png" alt="" draggable={false} />
+        <img src="/site-art/stickers/smiski-reading.png" alt="" draggable={false} />
       </button>
     </div>
   );
