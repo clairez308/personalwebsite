@@ -219,6 +219,10 @@ export default function Board() {
       <div ref={fitRef} className="board-fit" style={{ height: fit.h || undefined }}>
       <div ref={designRef} className="board-design" style={{ transform: `scale(${fit.s})`, transformOrigin: "top left", width: 1440 }}>
       <div className="board-inner">
+        <div className="running-head">
+          <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
+          <span>PG. 04 — BOARD</span>
+        </div>
         <div className="board-head">
           <div>
             <p className="label-box">board</p>

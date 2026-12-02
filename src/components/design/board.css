@@ -163,7 +163,7 @@
 /* The corkboard. */
 .cb {
   position: relative;
-  height: 860px;
+  height: 1040px;
   box-sizing: border-box;
   background: #c79a68 url(/site-art/textures/corkboard-WATERMARKED-replace-with-licensed.jpg) center / 100% 100% no-repeat;
   box-shadow: 7px 8px 0 #2b2420;
@@ -255,7 +255,7 @@
     font-size: 56px;
   }
   .cb {
-    height: 980px;
+    height: 1100px;
   }
 }
 
@@ -264,4 +264,16 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+}
+
+/* Running header, as on the other pages. */
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 36px;
+  border-bottom: 1.5px solid #2b2420;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
 }
