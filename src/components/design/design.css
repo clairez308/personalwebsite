@@ -1,0 +1,260 @@
+/* Styles for the design port (design/Site.dc.html). Inline styles carry the
+   per-element values; these classes carry the hover states and shared pieces. */
+
+.site-scene {
+  position: relative;
+  color: #2b2420;
+}
+
+/* Nav */
+.st-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+  box-sizing: border-box;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #f6f0e4;
+  border-bottom: 3px solid #2b2420;
+}
+.st-star {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.st-star img {
+  display: block;
+  width: 37px;
+  height: auto;
+  filter: drop-shadow(2px 4px 2px rgba(43, 36, 32, 0.35));
+}
+.st-links {
+  display: flex;
+  gap: 44px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 15px;
+}
+.st-links button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.st-links button:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.st-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: #2b2420;
+  color: #f6f0e4;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 #2b4aa0;
+}
+
+/* Shared pieces */
+.label-box {
+  display: inline-block;
+  margin: 0;
+  background: #2b2420;
+  color: #f6f0e4;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  transform: rotate(-1deg);
+}
+.section-title {
+  margin: 10px 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 0.92;
+  text-shadow: 6px 6px 0 #2b4aa0;
+}
+.section-title.big {
+  margin-top: 12px;
+  font-size: 76px;
+}
+.section-title em {
+  font-style: italic;
+}
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid #2b2420;
+}
+.corner.tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; }
+.corner.tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+.corner.bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; }
+.corner.br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+
+.scroll-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%) rotate(-1deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border: none;
+  background: #2b2420;
+  color: #f6f0e4;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 #2b4aa0;
+  cursor: pointer;
+}
+.scroll-cta img {
+  display: block;
+  width: 19px;
+  height: auto;
+  filter: drop-shadow(2px 4px 2px rgba(43, 36, 32, 0.35));
+}
+
+.open-btn,
+.cta-yellow,
+.ghost-btn,
+.letter-link {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.open-btn {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  border: none;
+  background: #2b2420;
+  color: #f6f0e4;
+  box-shadow: 4px 4px 0 #2b4aa0;
+}
+.cta-yellow {
+  padding: 12px 18px;
+  background: #f5d867;
+  color: #2b2420;
+  box-shadow: 4px 4px 0 #2b4aa0;
+}
+.ghost-btn {
+  padding: 12px 16px;
+  border: 2px solid #f6f0e4;
+  background: none;
+  color: #f6f0e4;
+}
+.tag-pill {
+  padding: 2px 9px;
+  border: 1.5px solid #2b2420;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+}
+.tag-pill.light {
+  padding: 4px 11px;
+  border-color: #f6f0e4;
+  font-size: 11px;
+}
+
+.letter-link {
+  padding: 9px 14px;
+  border: 2px solid #2b2420;
+  color: #2b2420;
+}
+.letter-link.solid {
+  background: #2b2420;
+  color: #f6f0e4;
+  border-color: #2b2420;
+  box-shadow: 3px 3px 0 #2b4aa0;
+}
+
+/* Books: hover lifts a spine. */
+.st-book {
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1), box-shadow 0.35s;
+}
+.st-book:hover {
+  transform: translateY(-16px) !important;
+}
+
+/* 3D book faces */
+.book-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.book-face.front {
+  padding: 26px 24px 22px;
+  border-radius: 2px 6px 6px 2px;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0, rgba(255, 255, 255, 0.14) 5%, transparent 12%);
+}
+.book-face.back {
+  transform: rotateY(180deg);
+  padding: 24px 22px;
+  border-radius: 6px 2px 2px 6px;
+  gap: 10px;
+}
+.book-rule {
+  position: absolute;
+  inset: 12px 12px 12px 22px;
+  border: 1.5px solid currentColor;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Experience cards flip on hover or focus. */
+.ex-card {
+  perspective: 1200px;
+}
+.ex-flip {
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.ex-card:hover .ex-flip,
+.ex-card:focus-within .ex-flip {
+  transform: rotateY(180deg);
+}
+.ex-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ex-back {
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 900px) {
+  .st-links {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .st-resume {
+    display: none;
+  }
+}

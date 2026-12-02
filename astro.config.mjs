@@ -10,5 +10,7 @@ export default defineConfig({
   adapter: vercel(),
   vite: {
     plugins: [tailwindcss()],
+    // React 19's client entry is CommonJS; list it so dev pre-bundles it with named exports.
+    optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client'] },
   },
 });

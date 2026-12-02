@@ -1,22 +1,86 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TopNav from "../components/TopNav.astro";
-import Hero from "../components/Hero.astro";
-import Bookshelf from "../components/Bookshelf.astro";
 import Corkboard from "../components/Corkboard.astro";
 import Postcard from "../components/Postcard.astro";
 import Loader from "../components/Loader.astro";
-import Thread from "../components/Thread.astro";
+import SiteScene from "../components/design/SiteScene.tsx";
+import { getReleases } from "../lib/releases";
+import type { Book, Experience } from "../components/design/SiteScene";
 import { site } from "../content/site";
+
+// The design's book spines (design/Site.dc.html): colour and size by project,
+// in the order the shelf shows them (newest first, v1.7 down to v1.0).
+const SPINE: Record<string, { bg: string; fg: string; w: number; h: number }> = {
+  "cell-safe": { bg: "#8c2a1f", fg: "#f6f0e4", w: 64, h: 300 },
+  "emissions-analytics": { bg: "#2b2420", fg: "#f6f0e4", w: 78, h: 328 },
+  soma: { bg: "#2b4aa0", fg: "#f6f0e4", w: 60, h: 290 },
+  "shop-a-sketch": { bg: "#e9dcc0", fg: "#2b2420", w: 82, h: 318 },
+  atlas: { bg: "#1f2f5c", fg: "#f6f0e4", w: 70, h: 306 },
+  "pilates-website": { bg: "#f5d867", fg: "#2b2420", w: 74, h: 334 },
+  "gaming-behaviour": { bg: "#cddaf0", fg: "#2b2420", w: 62, h: 296 },
+  sustainabite: { bg: "#2f5a3a", fg: "#f6f0e4", w: 84, h: 340 },
+};
+const FALLBACK = { bg: "#2b2420", fg: "#f6f0e4", w: 70, h: 300 };
+
+const releases = [...(await getReleases())].reverse();
+const books: Book[] = releases.map((r) => {
+  const year = String(r.date.getFullYear());
+  if (r.isFlagship) {
+    const c = r.caseStudy!.data;
+    const style = SPINE.atlas ?? FALLBACK;
+    return {
+      ver: r.version,
+      title: r.title,
+      spine: r.title,
+      year,
+      event: c.result ?? r.period,
+      kicker: c.description.split(". ")[0],
+      desc: c.description,
+      tags: c.featuredStats.map((s) => `${s.value} ${s.label}`).slice(0, 3),
+      img: "/assets/atlas-team.jpg",
+      ...style,
+    };
+  }
+  const d = r.project!.data;
+  const style = SPINE[r.project!.id] ?? FALLBACK;
+  return {
+    ver: r.version,
+    title: d.title,
+    spine: d.title,
+    year,
+    event: d.result ?? d.period,
+    kicker: d.oneLiner ?? d.description?.split(". ")[0] ?? "",
+    desc: d.description ?? "",
+    tags: d.stack.slice(0, 3),
+    img: d.image ?? "",
+    ...style,
+  };
+});
+
+// Experiences: the same data as the rest of the site (src/content/experiences.yaml).
+const TILE = { work: "#f5d867", leadership: "#2b4aa0", community: "#cddaf0" } as const;
+const entries = await getCollection("experiences");
+const experiences: Experience[] = entries.map((entry) => {
+  const e = entry.data;
+  return {
+    org: e.org,
+    orgFull: e.org,
+    role: e.role,
+    dates: e.dates,
+    badge: e.incoming ? "incoming" : e.current ? "now" : "",
+    tile: TILE[e.category],
+    tags: [e.category, ...(e.featured ? ["featured"] : [])],
+    featured: e.featured,
+    back: e.summary,
+  };
+});
 ---
 
 <BaseLayout title={site.title} description={site.description}>
   <Loader />
-  <TopNav />
   <main>
-    <Thread />
-    <Hero />
-    <Bookshelf />
+    <SiteScene client:only="react" books={books} experiences={experiences} />
     <Corkboard />
     <Postcard />
   </main>

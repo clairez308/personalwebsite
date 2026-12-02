@@ -55,12 +55,12 @@ if (el && trailEl && countEl) {
       return;
     }
 
-    // The loader ends with a purple star that inflates and fills the screen. The
+    // The loader ends with a cobalt star that inflates and fills the screen. The
     // hero behind it is the same pink, so the star hands over to the hero.
     const burst = document.createElement("div");
     burst.className = "star-burst";
     burst.setAttribute("aria-hidden", "true");
-    burst.innerHTML = `<svg viewBox="0 0 100 100"><polygon points="${starPoints(50, 50, 48)}" fill="#5b187d" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+    burst.innerHTML = `<svg viewBox="0 0 100 100"><polygon points="${starPoints(50, 50, 48)}" fill="#2b4aa0" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
     document.body.appendChild(burst);
     const size = 240;
     const far = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
