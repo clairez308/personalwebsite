@@ -1,0 +1,246 @@
+{
+ "a-newsprint": {
+  "src": "/design/stickers/a-newsprint.png",
+  "w": 200
+ },
+ "a-orange-paper": {
+  "src": "/design/stickers/a-orange-paper.png",
+  "w": 200
+ },
+ "a-red-numbers": {
+  "src": "/design/stickers/a-red-numbers.png",
+  "w": 200
+ },
+ "a-red-paper": {
+  "src": "/design/stickers/a-red-paper.png",
+  "w": 200
+ },
+ "c-binder": {
+  "src": "/design/stickers/c-binder.png",
+  "w": 70
+ },
+ "c-blue-clip": {
+  "src": "/design/stickers/c-blue-clip.png",
+  "w": 110
+ },
+ "c-brass-clip": {
+  "src": "/design/stickers/c-brass-clip.png",
+  "w": 110
+ },
+ "c-pink-clip": {
+  "src": "/design/stickers/c-pink-clip.png",
+  "w": 110
+ },
+ "p-blue": {
+  "src": "/design/stickers/p-blue.png",
+  "w": 36
+ },
+ "p-brown": {
+  "src": "/design/stickers/p-brown.png",
+  "w": 36
+ },
+ "p-lilac": {
+  "src": "/design/stickers/p-lilac.png",
+  "w": 36
+ },
+ "p-mint": {
+  "src": "/design/stickers/p-mint.png",
+  "w": 36
+ },
+ "p-pink": {
+  "src": "/design/stickers/p-pink.png",
+  "w": 36
+ },
+ "p-plum": {
+  "src": "/design/stickers/p-plum.png",
+  "w": 36
+ },
+ "p-red": {
+  "src": "/design/stickers/p-red.png",
+  "w": 36
+ },
+ "p-sky": {
+  "src": "/design/stickers/p-sky.png",
+  "w": 36
+ },
+ "p-yellow": {
+  "src": "/design/stickers/p-yellow.png",
+  "w": 36
+ },
+ "s-apple": {
+  "src": "/design/stickers/s-apple.png",
+  "w": 80
+ },
+ "s-blue-flower": {
+  "src": "/design/stickers/s-blue-flower.png",
+  "w": 80
+ },
+ "s-blueberries": {
+  "src": "/design/stickers/s-blueberries.png",
+  "w": 80
+ },
+ "s-blueberry": {
+  "src": "/design/stickers/s-blueberry.png",
+  "w": 80
+ },
+ "s-cherries": {
+  "src": "/design/stickers/s-cherries.png",
+  "w": 80
+ },
+ "s-cherry-basket": {
+  "src": "/design/stickers/s-cherry-basket.png",
+  "w": 80
+ },
+ "s-cinnamon-roll": {
+  "src": "/design/stickers/s-cinnamon-roll.png",
+  "w": 80
+ },
+ "s-clock": {
+  "src": "/design/stickers/s-clock.png",
+  "w": 80
+ },
+ "s-coffee": {
+  "src": "/design/stickers/s-coffee.png",
+  "w": 80
+ },
+ "s-cookies": {
+  "src": "/design/stickers/s-cookies.png",
+  "w": 80
+ },
+ "s-croissant": {
+  "src": "/design/stickers/s-croissant.png",
+  "w": 80
+ },
+ "s-denim-star": {
+  "src": "/design/stickers/s-denim-star.png",
+  "w": 80
+ },
+ "s-evil-eye": {
+  "src": "/design/stickers/s-evil-eye.png",
+  "w": 80
+ },
+ "s-gold-star": {
+  "src": "/design/stickers/s-gold-star.png",
+  "w": 80
+ },
+ "s-goldfish": {
+  "src": "/design/stickers/s-goldfish.png",
+  "w": 80
+ },
+ "s-green-star": {
+  "src": "/design/stickers/s-green-star.png",
+  "w": 80
+ },
+ "s-lantern": {
+  "src": "/design/stickers/s-lantern.png",
+  "w": 80
+ },
+ "s-lilypad": {
+  "src": "/design/stickers/s-lilypad.png",
+  "w": 80
+ },
+ "s-matcha": {
+  "src": "/design/stickers/s-matcha.png",
+  "w": 80
+ },
+ "s-olive": {
+  "src": "/design/stickers/s-olive.png",
+  "w": 80
+ },
+ "s-pool-ball": {
+  "src": "/design/stickers/s-pool-ball.png",
+  "w": 80
+ },
+ "s-popsicle": {
+  "src": "/design/stickers/s-popsicle.png",
+  "w": 80
+ },
+ "s-star": {
+  "src": "/design/stickers/s-star.png",
+  "w": 80
+ },
+ "s-strawberry": {
+  "src": "/design/stickers/s-strawberry.png",
+  "w": 80
+ },
+ "s-tomato-basket": {
+  "src": "/design/stickers/s-tomato-basket.png",
+  "w": 80
+ },
+ "s-whale-shark": {
+  "src": "/design/stickers/s-whale-shark.png",
+  "w": 80
+ },
+ "w-blue-stripe": {
+  "src": "/design/stickers/w-blue-stripe.png",
+  "w": 150
+ },
+ "w-butterflies": {
+  "src": "/design/stickers/w-butterflies.png",
+  "w": 150
+ },
+ "w-cream-plaid": {
+  "src": "/design/stickers/w-cream-plaid.png",
+  "w": 150
+ },
+ "w-floral": {
+  "src": "/design/stickers/w-floral.png",
+  "w": 150
+ },
+ "w-green-check": {
+  "src": "/design/stickers/w-green-check.png",
+  "w": 150
+ },
+ "w-green-crinkle": {
+  "src": "/design/stickers/w-green-crinkle.png",
+  "w": 150
+ },
+ "w-green-grid": {
+  "src": "/design/stickers/w-green-grid.png",
+  "w": 150
+ },
+ "w-harlequin": {
+  "src": "/design/stickers/w-harlequin.png",
+  "w": 150
+ },
+ "w-hearts": {
+  "src": "/design/stickers/w-hearts.png",
+  "w": 150
+ },
+ "w-lilac-dots": {
+  "src": "/design/stickers/w-lilac-dots.png",
+  "w": 150
+ },
+ "w-pink-gingham": {
+  "src": "/design/stickers/w-pink-gingham.png",
+  "w": 150
+ },
+ "w-pink-stripe": {
+  "src": "/design/stickers/w-pink-stripe.png",
+  "w": 150
+ },
+ "w-pink": {
+  "src": "/design/stickers/w-pink.png",
+  "w": 150
+ },
+ "w-red-stripe": {
+  "src": "/design/stickers/w-red-stripe.png",
+  "w": 150
+ },
+ "w-sage-gingham": {
+  "src": "/design/stickers/w-sage-gingham.png",
+  "w": 150
+ },
+ "w-teal": {
+  "src": "/design/stickers/w-teal.png",
+  "w": 150
+ },
+ "w-yellow-dots": {
+  "src": "/design/stickers/w-yellow-dots.png",
+  "w": 150
+ },
+ "w-yellow-stripe": {
+  "src": "/design/stickers/w-yellow-stripe.png",
+  "w": 150
+ }
+}

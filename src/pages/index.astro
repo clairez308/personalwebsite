@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Corkboard from "../components/Corkboard.astro";
 import Postcard from "../components/Postcard.astro";
 import Loader from "../components/Loader.astro";
 import SiteScene from "../components/design/SiteScene.tsx";
@@ -81,7 +80,6 @@ const experiences: Experience[] = entries.map((entry) => {
   <Loader />
   <main>
     <SiteScene client:only="react" books={books} experiences={experiences} />
-    <Corkboard />
     <Postcard />
   </main>
   <script>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./design.css";
+import Board from "./Board";
+import Contact from "./Contact";
 
 // Port of design/Site.dc.html: nav, hero, the star reveal into Projects (a
 // bookshelf with a 3D book), Experiences (a flip grid) and the thank-you letter.
@@ -431,8 +433,10 @@ export default function SiteScene({ books, experiences }: Props) {
         </div>
       </div>
 
-      {/* PAGE 04: BOARD (still the corkboard on the page below; port pending) */}
-      <div ref={boardRef} />
+      {/* PAGE 04: BOARD */}
+      <div ref={boardRef}>
+        <Board />
+      </div>
 
       {/* PAGE 05: THANK YOU (ink spread → paper ball → letter) */}
       <div ref={track2Ref} style={{ position: "relative", height: "480vh" }}>
@@ -482,6 +486,9 @@ export default function SiteScene({ books, experiences }: Props) {
           </div>
         </div>
       </div>
+
+      {/* PAGE 06: THE END: credits, games and footer */}
+      <Contact />
     </div>
   );
 }
