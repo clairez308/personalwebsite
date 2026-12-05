@@ -113,8 +113,10 @@ export default function SiteScene({ books, experiences }: Props) {
         setTrack2Top(r.top + y);
         setTrack2H(track2Ref.current.offsetHeight);
       }
-      if (gridOuterRef.current && gridInnerRef.current) {
-        setGridOver(Math.max(0, gridInnerRef.current.offsetHeight - gridOuterRef.current.offsetHeight));
+      if (gridInnerRef.current) {
+        const scNow = Math.min(window.innerWidth / 1440, (window.innerHeight - 64) / 836);
+        // The list starts at design y 296 and ends 24 above the bottom of the frame.
+        setGridOver(Math.max(0, (296 + gridInnerRef.current.offsetHeight + 24) * scNow - (window.innerHeight - 64)));
       }
       setScrollTop(y);
     };
@@ -132,7 +134,7 @@ export default function SiteScene({ books, experiences }: Props) {
 
   const { W, H } = viewport;
   const sc = Math.min(W / 1440, H / 836);
-  const range = Math.max(1, trackH - gridOver * sc - H);
+  const range = Math.max(1, trackH - gridOver - H);
   const range2 = Math.max(1, track2H - H);
   const p = clamp((scrollTop - trackTop) / range);
   const q = clamp((scrollTop - track2Top) / range2);
@@ -223,7 +225,7 @@ export default function SiteScene({ books, experiences }: Props) {
 
   const expX = 100 * (1 - t3);
   // After the experiences slide in, the list scrolls up through the frame with the page.
-  const listShift = Math.max(0, Math.min(gridOver * sc, scrollTop - (trackTop + range * 0.9))) / sc;
+  const listShift = Math.max(0, Math.min(gridOver, scrollTop - (trackTop + range * 0.9))) / sc;
   // Parallax: once the pinned scenes end, the experiences layer lags behind the page
   // (40% of the scroll), while the board after it moves at full speed and covers it.
   const lag = Math.max(0, scrollTop - (trackTop + trackH - H)) * 0.4;
@@ -258,7 +260,7 @@ export default function SiteScene({ books, experiences }: Props) {
       </nav>
 
       {/* Pinned track: hero → star → shelf → experience */}
-      <div ref={trackRef} style={{ position: "relative", height: `calc(760vh + ${Math.ceil(gridOver * sc)}px)` }}>
+      <div ref={trackRef} style={{ position: "relative", height: `calc(760vh + ${Math.ceil(gridOver)}px)` }}>
         <div style={{ position: "sticky", top: 64, height: "calc(100vh - 64px)", overflow: "hidden", background: PAPER, transform: `translateY(${lag.toFixed(1)}px)` }}>
           {/* PAGE 01: HERO */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: PAPER, backgroundImage: GRID, backgroundSize: "30px 30px", opacity: t1 >= 1 ? 0 : 1 }}>
@@ -420,7 +422,7 @@ export default function SiteScene({ books, experiences }: Props) {
 
           {/* PAGE 03: EXPERIENCE (pushes in from the right) */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#e7ecf6", backgroundImage: GRID, backgroundSize: "30px 30px", transform: `translateX(${expX.toFixed(2)}%)`, boxShadow: `-18px 0 0 ${INK}, -40px 0 60px rgba(43,36,32,.35)`, visibility: t3 > 0 ? "visible" : "hidden" }}>
-            <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
+            <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc}) translateY(${-listShift}px)` }}>
               <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: `1.5px solid ${INK}`, fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em" }}>
                 <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
               </div>
@@ -437,8 +439,8 @@ export default function SiteScene({ books, experiences }: Props) {
                   );
                 })}
               </div>
-              <div ref={gridOuterRef} style={{ position: "absolute", left: 120, right: 64, top: 296, bottom: 24, overflow: "hidden" }}>
-              <div ref={gridInnerRef} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent", transform: `translateY(${-listShift}px)` }}>
+              <div ref={gridOuterRef} style={{ position: "absolute", left: 120, right: 64, top: 296 }}>
+              <div ref={gridInnerRef} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
                 {experienceItems.map((it) => (
                   <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 14px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
                     <div className="ex-flip" style={{ height: 176 }}>
