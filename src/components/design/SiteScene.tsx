@@ -4,6 +4,7 @@ import Board from "./Board";
 import Contact from "./Contact";
 import SmiskiGuide from "./SmiskiGuide";
 import MobileSite from "./MobileSite";
+import InkTransition from "./InkTransition";
 
 // Port of design/Site.dc.html: nav, hero, the star reveal into Projects (a
 // bookshelf with a 3D book), Experiences (a flip grid) and the thank-you letter.
@@ -14,6 +15,7 @@ export type Book = {
   ver: string;
   title: string;
   spine: string;
+  href: string;
   year: string;
   event: string;
   kicker: string;
@@ -28,6 +30,7 @@ export type Book = {
 
 export type Experience = {
   logo: string;
+  url: string;
   org: string;
   orgFull: string;
   role: string;
@@ -221,7 +224,7 @@ export default function SiteScene({ books, experiences }: Props) {
   const guideSize = 130 * sc;
   const toPx = (sx: number, sy: number): [number, number] => [W / 2 + (sx - 720) * sc, H / 2 + (sy - 418) * sc];
   const [gpx, gpy] = toPx(1440 - 26 - 130, 836 - 14 - 130);
-  const [gex, gey] = toPx(-6, 8);
+  const [gex, gey] = toPx(-30, 150);
   const ge = ease(t3);
   const guideX = gpx + (gex - gpx) * ge;
   const guideY = gpy + (gey - gpy) * ge - Math.sin(Math.PI * ge) * 110 * sc;
@@ -344,7 +347,7 @@ export default function SiteScene({ books, experiences }: Props) {
               <div style={{ position: "absolute", left: 170, right: 170, top: 650, display: "flex", alignItems: "center", gap: 28 }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 14, letterSpacing: ".1em", padding: "8px 10px", background: INK, color: PAPER }}>{String(idx + 1).padStart(2, "0")} / {String(books.length).padStart(2, "0")}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ margin: 0, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: COBALT }}>{cur.ver} · {cur.event}</p>
+                  <p style={{ margin: 0, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 14, letterSpacing: ".14em", textTransform: "uppercase", color: COBALT }}>{cur.ver} · {cur.event}</p>
                   <p style={{ margin: "4px 0 0", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 34, lineHeight: 1 }}>{cur.title} <em style={{ fontSize: 22, fontWeight: 600, color: "#4a3f38" }}>— {cur.kicker}</em></p>
                 </div>
                 <button type="button" onClick={() => openBook(idx)} className="open-btn">open the book</button>
@@ -358,7 +361,7 @@ export default function SiteScene({ books, experiences }: Props) {
                     <div style={{ position: "absolute", inset: 0, borderRadius: "2px 6px 6px 2px", background: ob.bg, transform: "translateZ(-40px)", boxShadow: "30px 40px 50px rgba(0,0,0,.45)" }} />
                     {/* right page */}
                     <div style={{ position: "absolute", left: 0, right: 4, top: 6, bottom: 6, transform: "translateZ(-3px)", boxSizing: "border-box", padding: "34px 28px", background: PAPER_LIGHT, backgroundImage: GRID.replace(/rgba\(43,74,160,\.13\)/g, "rgba(43,74,160,.14)"), backgroundSize: "30px 30px", display: "flex", flexDirection: "column", gap: 12, color: INK }}>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: ".18em", textTransform: "uppercase" }}>From the library of Claire Zhang</span>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase" }}>From the library of Claire Zhang</span>
                       <span style={{ fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 30, lineHeight: 1 }}>{ob.title}</span>
                       <span style={{ fontFamily: "Fraunces, Georgia, serif", fontStyle: "italic", fontSize: 17, lineHeight: 1.35 }}>“{ob.kicker}”</span>
                       <span style={{ flex: 1 }} />
@@ -378,20 +381,20 @@ export default function SiteScene({ books, experiences }: Props) {
                       </div>
                       <div className="book-face back" style={{ background: PAPER_LIGHT, color: INK }}>
                         <img src={ob.img} alt={ob.title} style={{ display: "block", width: "100%", height: 300, objectFit: "cover", border: "2px solid currentColor", boxSizing: "border-box" }} />
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: ".16em", textTransform: "uppercase", textAlign: "center" }}>fig. 1 · {ob.title}</span>
+                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", textAlign: "center" }}>fig. 1 · {ob.title}</span>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div style={{ position: "absolute", left: 900, top: 190, width: 420, display: "flex", flexDirection: "column", gap: 14, color: PAPER, opacity: isOpen && stage === 2 ? 1 : 0, transform: `translateY(${isOpen && stage === 2 ? 0 : 20}px)`, transition: "opacity .5s .2s, transform .5s .2s" }}>
-                  <p style={{ margin: 0, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: BUTTER }}>{ob.ver} · {ob.event}</p>
+                  <p style={{ margin: 0, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 14, letterSpacing: ".14em", textTransform: "uppercase", color: BUTTER }}>{ob.ver} · {ob.event}</p>
                   <h3 style={{ margin: 0, fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontSize: 52, lineHeight: 0.95 }}>{ob.title}</h3>
                   <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55 }}>{ob.desc}</p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                     {ob.tags.map((t) => <span key={t} className="tag-pill light">{t}</span>)}
                   </div>
                   <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-                    <a href={`/case-studies/${ob.ver === "v1.3" ? "atlas" : ""}`} className="cta-yellow" style={{ visibility: ob.ver === "v1.3" ? "visible" : "hidden" }}>Read the case study →</a>
+                    <a href={ob.href} target={ob.href.startsWith("/") ? undefined : "_blank"} rel="noopener" className="cta-yellow">View project ↗</a>
                     <button type="button" onClick={closeBook} className="ghost-btn">close ×</button>
                   </div>
                 </div>
@@ -425,10 +428,10 @@ export default function SiteScene({ books, experiences }: Props) {
                   );
                 })}
               </div>
-              <div style={{ position: "absolute", left: 110, right: 110, top: 284, display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
+              <div style={{ position: "absolute", left: 64, right: 64, top: 262, bottom: 24, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
                 {experienceItems.map((it) => (
                   <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 14px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
-                    <div className="ex-flip" style={{ height: 130 }}>
+                    <div className="ex-flip" style={{ height: 176 }}>
                       <div className="ex-face" style={{ position: "absolute", inset: 0, boxSizing: "border-box", border: `2.5px solid ${INK}`, borderRadius: 16, background: it.tile, boxShadow: `5px 5px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
                         <div className="logo-box"><img src={it.logo} alt={`${it.org} logo`} /></div>
                         {it.badge && <span className="ex-badge">{it.badge}</span>}
@@ -440,6 +443,7 @@ export default function SiteScene({ books, experiences }: Props) {
                     <div className="ex-meta">
                       <h3 className="ex-role">{it.role}</h3>
                       <span className="ex-dates">{it.dates}</span>
+                      {it.url && <a className="ex-link" href={it.url} target="_blank" rel="noopener">visit {it.org} ↗</a>}
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                       {it.tags.slice(0, 2).map((t) => <span key={t} className="tag-pill">{t}</span>)}
@@ -458,6 +462,8 @@ export default function SiteScene({ books, experiences }: Props) {
       </div>
 
       {/* PAGE 06: THE END: credits, games and footer */}
+      <InkTransition />
+
       <div ref={contactRef}>
         <Contact />
       </div>

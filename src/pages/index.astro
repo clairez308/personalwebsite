@@ -35,6 +35,7 @@ const books: Book[] = releases.map((r) => {
       ver: r.version,
       title: r.title,
       spine: shortSpine("atlas", r.title),
+  href: r.href,
       year,
       event: c.result ?? r.period,
       kicker: c.description.split(". ")[0],
@@ -50,6 +51,7 @@ const books: Book[] = releases.map((r) => {
     ver: r.version,
     title: d.title,
     spine: shortSpine(r.project!.id, d.title),
+  href: d.links?.live ?? d.links?.github ?? r.href,
     year,
     event: d.result ?? d.period,
     kicker: d.oneLiner ?? d.description?.split(". ")[0] ?? "",
@@ -76,6 +78,7 @@ const experiences: Experience[] = entries.map((entry) => {
     featured: e.featured,
     back: truncate(e.summary, 170),
     logo: e.logo,
+    url: e.url ?? "",
   };
 });
 ---

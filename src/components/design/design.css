@@ -171,7 +171,7 @@
   border: 1.5px solid #2b2420;
   border-radius: 999px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 12px;
 }
 .tag-pill.light {
   padding: 4px 11px;
@@ -323,7 +323,7 @@
   background: #fbf8f1;
   font-family: "JetBrains Mono", monospace;
   font-weight: 700;
-  font-size: 10px;
+  font-size: 13px;
 }
 .ex-meta {
   display: flex;
@@ -334,25 +334,48 @@
 .ex-role {
   margin: 0;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  
+  
 }
 .ex-dates {
   font-family: Fraunces, Georgia, serif;
-  font-size: 12px;
+  font-size: 15px;
   color: #4a3f38;
 }
 .ex-back-text {
   margin: 0;
   font-family: Fraunces, Georgia, serif;
   font-style: italic;
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.3;
   display: -webkit-box;
-  -webkit-line-clamp: 6;
+  -webkit-line-clamp: 7;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.ex-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b4aa0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The ink between the board and the credits. */
+.ink-track {
+  position: relative;
+  height: 220vh;
+}
+.ink-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f6f0e4;
+  background-image: linear-gradient(rgba(43, 74, 160, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 74, 160, 0.13) 1px, transparent 1px);
+  background-size: 30px 30px;
 }

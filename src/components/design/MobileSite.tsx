@@ -87,6 +87,7 @@ export default function MobileSite({ books, experiences }: Props) {
               <div className="m-card-meta">
                 <h3>{it.role}</h3>
                 <span>{it.dates}</span>
+                {it.url && <a className="ex-link" href={it.url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>visit ↗</a>}
               </div>
             </button>
           ))}
@@ -110,6 +111,7 @@ export default function MobileSite({ books, experiences }: Props) {
             <h3>{ob.title}</h3>
             <p>{ob.desc}</p>
             <div className="m-tags">{ob.tags.map((t) => <span key={t} className="tag-pill">{t}</span>)}</div>
+            <a className="cta-yellow" href={ob.href} target={ob.href.startsWith("/") ? undefined : "_blank"} rel="noopener">View project ↗</a>
             <button type="button" className="cta-yellow" onClick={() => setOpen(-1)}>close ×</button>
           </div>
         </div>
