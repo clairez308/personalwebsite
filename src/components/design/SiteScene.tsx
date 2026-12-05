@@ -201,6 +201,9 @@ export default function SiteScene({ books, experiences }: Props) {
   const goHi = () => window.scrollTo({ top: track2Top + range2 * 0.96, behavior: "smooth" });
 
   const expX = 100 * (1 - t3);
+  // Parallax: once the pinned scenes end, the experiences layer lags behind the page
+  // (40% of the scroll), while the board after it moves at full speed and covers it.
+  const lag = Math.max(0, scrollTop - (trackTop + range)) * 0.4;
 
   // The Smiski guide: by the projects shelf, then it glides to the top left of
   // the experiences page as the scroll moves between them.
@@ -231,7 +234,7 @@ export default function SiteScene({ books, experiences }: Props) {
 
       {/* Pinned track: hero → star → shelf → experience */}
       <div ref={trackRef} style={{ position: "relative", height: "760vh" }}>
-        <div style={{ position: "sticky", top: 64, height: "calc(100vh - 64px)", overflow: "hidden", background: PAPER }}>
+        <div style={{ position: "sticky", top: 64, height: "calc(100vh - 64px)", overflow: "hidden", background: PAPER, transform: `translateY(${lag.toFixed(1)}px)` }}>
           {/* PAGE 01: HERO */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: PAPER, backgroundImage: GRID, backgroundSize: "30px 30px", opacity: t1 >= 1 ? 0 : 1 }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc}) translateY(${(-70 * s1).toFixed(1)}px)` }}>
@@ -261,7 +264,7 @@ export default function SiteScene({ books, experiences }: Props) {
               <div style={{ position: "absolute", left: 707, top: 0, right: 0, height: 816, display: "flex", flexDirection: "column", justifyContent: "center", boxSizing: "border-box", padding: "60px 115px 60px 0", transform: `translateY(${(-25 * s1).toFixed(1)}px)` }}>
                 <div style={{ position: "relative", alignSelf: "flex-start", padding: "44px 48px 40px 36px" }}>
                   <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
-                  <span style={{ display: "inline-block", background: INK, color: PAPER, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 25, letterSpacing: ".14em", padding: "8px 14px", transform: "rotate(-2deg)" }}>CS @ UBC</span>
+                  <span style={{ display: "inline-block", background: INK, color: PAPER, fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 35, letterSpacing: ".14em", padding: "8px 14px", transform: "rotate(-2deg)" }}>CS @ UBC</span>
                   <h1 style={{ margin: "18px 0 0", fontWeight: 600, lineHeight: 0.86 }}>
                     <span style={{ display: "block", fontFamily: "Fraunces, Georgia, serif", fontSize: 168, textShadow: `7px 7px 0 ${COBALT}` }}>Claire</span>
                     <span style={{ display: "block", marginLeft: 110, fontFamily: "Fraunces, Georgia, serif", fontStyle: "italic", fontSize: 168, textShadow: `7px 7px 0 ${COBALT}` }}>Zhang</span>
@@ -437,7 +440,7 @@ export default function SiteScene({ books, experiences }: Props) {
       </div>
 
       {/* PAGE 04: BOARD */}
-      <div ref={boardRef}>
+      <div ref={boardRef} style={{ position: "relative", zIndex: 3 }}>
         <Board />
       </div>
 

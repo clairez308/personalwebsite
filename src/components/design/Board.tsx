@@ -67,7 +67,12 @@ export default function Board() {
     };
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const ro = typeof ResizeObserver !== "undefined" && designRef.current ? new ResizeObserver(measure) : null;
+    if (ro && designRef.current) ro.observe(designRef.current);
+    return () => {
+      window.removeEventListener("resize", measure);
+      ro?.disconnect();
+    };
   }, []);
   const zRef = useRef(40);
   const uidRef = useRef(0);
@@ -212,6 +217,27 @@ export default function Board() {
     setGhost({ src, w, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, moved: false });
   };
 
+  // Copy every item's current position, so it can be saved as the default layout.
+  const [copied, setCopied] = useState(false);
+  const copyLayout = async () => {
+    const cork = boardRef.current;
+    if (!cork) return;
+    const items = Array.from(cork.children)
+      .filter((el) => el.classList.contains("cb-item"))
+      .map((el, i) => {
+        const h = el as HTMLElement;
+        return { index: i, left: h.style.left, top: h.style.top, zIndex: h.style.zIndex, translate: h.style.translate, scale: h.style.scale, display: h.style.display };
+      });
+    const text = JSON.stringify(items, null, 1);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      console.log(text);
+    }
+  };
+
   const printedLabel = printed === 1 ? "1 printed" : `${printed} printed`;
 
   return (
@@ -274,6 +300,9 @@ export default function Board() {
                   + photo
                   <input type="file" accept="image/*" onChange={(e) => { onPhotoPicked(e.target.files?.[0]); e.target.value = ""; }} />
                 </label>
+                {edit && (
+                  <button type="button" className="edit-btn" onClick={copyLayout}>{copied ? "copied" : "copy layout"}</button>
+                )}
                 <button type="button" className="edit-btn" aria-pressed={edit} onClick={() => setEdit(!edit)}
                   style={{ background: edit ? "#2b2420" : "#fbf8f1", color: edit ? "#f6f0e4" : "#2b2420" }}>
                   {edit ? "done" : "edit board"}
