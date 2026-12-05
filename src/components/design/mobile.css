@@ -1,0 +1,344 @@
+/* The phone layout (under 900px), see MobileSite.tsx. */
+.m-site {
+  width: 100%;
+  overflow-x: hidden;
+  background: #f6f0e4;
+  color: #2b2420;
+  font-family: Inter, system-ui, sans-serif;
+}
+.m-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #f6f0e4;
+  border-bottom: 3px solid #2b2420;
+}
+.m-star {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.m-star img {
+  display: block;
+  width: 30px;
+  height: auto;
+}
+.m-links {
+  display: flex;
+  gap: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.m-links button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.m-hero {
+  position: relative;
+  padding: 28px 20px 40px;
+  background-color: #f6f0e4;
+  background-image: linear-gradient(rgba(43, 74, 160, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 74, 160, 0.13) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.m-hero-art img {
+  display: block;
+  width: 78%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(6px 8px 0 rgba(43, 36, 32, 0.35));
+}
+.m-hero .label-box {
+  margin-top: 18px;
+}
+.m-name {
+  margin: 14px 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 0.88;
+  text-shadow: 4px 4px 0 #2b4aa0;
+}
+.m-name span,
+.m-name em {
+  display: block;
+}
+.m-name em {
+  margin-left: 36px;
+}
+.m-pill {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 6px 16px;
+  border: 2.5px solid #2b2420;
+  border-radius: 999px;
+  background: #f5d867;
+  font-family: Fraunces, Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  box-shadow: 3px 3px 0 #2b2420;
+}
+.m-cta {
+  display: block;
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 0;
+  background: #2b2420;
+  color: #f6f0e4;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 4px 4px 0 #2b4aa0;
+}
+
+.m-section {
+  position: relative;
+  padding: 40px 20px;
+  border-top: 4px solid #2b2420;
+}
+.m-title {
+  margin: 12px 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 0.95;
+  text-shadow: 4px 4px 0 #2b4aa0;
+}
+.m-title em {
+  font-style: italic;
+}
+.m-hint {
+  margin: 10px 0 0;
+  font-family: Caveat, cursive;
+  font-size: 18px;
+  color: #2b4aa0;
+}
+
+/* Books: a row to swipe through. */
+.m-shelf {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 18px -20px 0;
+  padding: 18px 20px 24px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.m-book {
+  flex: 0 0 96px;
+  height: 280px;
+  border: 0;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6px;
+  box-shadow: 0 6px 8px -4px rgba(0, 0, 0, 0.5);
+  scroll-snap-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+.m-book-ver,
+.m-book-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.m-book-spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 18px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.m-guide {
+  position: relative;
+  width: 96px;
+  height: 120px;
+  margin: 10px 0 0 auto;
+}
+
+/* Experiences. */
+.m-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.m-tabs button {
+  padding: 8px 18px;
+  border: 2px solid #2b2420;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #fbf8f1;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 17px;
+}
+.m-tabs .is-on {
+  background: #2b2420;
+  color: #f6f0e4;
+}
+.m-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+.m-card {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.m-card-front,
+.m-card-back {
+  position: relative;
+  height: 170px;
+  box-sizing: border-box;
+  border: 2.5px solid #2b2420;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #2b2420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-card-back {
+  display: none;
+  padding: 14px 16px;
+  background: #fbf8f1;
+}
+.m-card-back p {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.m-card.is-flipped .m-card-front {
+  display: none;
+}
+.m-card.is-flipped .m-card-back {
+  display: flex;
+}
+.m-card-meta {
+  margin-top: 10px;
+}
+.m-card-meta h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.m-card-meta span {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 13px;
+  color: #4a3f38;
+}
+
+/* Board: laid out at its design width and panned sideways. */
+.m-board {
+  padding: 0;
+}
+.m-board .board {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.m-board .board-fit {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.m-board .board-title {
+  font-size: 48px;
+}
+
+/* Credits. */
+.m-contact .footer-wrap {
+  padding: 28px 18px 48px;
+  border-top: 0;
+}
+.m-contact .roll {
+  font-size: 52px;
+  width: auto;
+}
+.m-contact .cz-cols {
+  flex-direction: column;
+}
+.m-contact .sway-wrap {
+  flex: 0 0 auto;
+  width: 100%;
+  justify-content: center;
+}
+.m-contact .sway img {
+  width: 220px;
+}
+.m-contact .play-row {
+  width: 100%;
+}
+
+/* Book sheet. */
+.m-sheet-back {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(43, 36, 32, 0.6);
+}
+.m-sheet {
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #f6f0e4;
+  border-top: 4px solid #2b2420;
+}
+.m-sheet img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 2px solid #2b2420;
+}
+.m-sheet-kicker {
+  margin: 14px 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #2b4aa0;
+  text-transform: uppercase;
+}
+.m-sheet h3 {
+  margin: 4px 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+}
+.m-sheet p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.m-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

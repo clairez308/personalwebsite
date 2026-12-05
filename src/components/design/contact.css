@@ -406,3 +406,12 @@
     font-size: 64px;
   }
 }
+
+@media (max-width: 599px) {
+  .roll {
+    font-size: 52px;
+  }
+  .play-title {
+    font-size: 19px;
+  }
+}

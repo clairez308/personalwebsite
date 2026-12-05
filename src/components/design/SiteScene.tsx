@@ -3,6 +3,7 @@ import "./design.css";
 import Board from "./Board";
 import Contact from "./Contact";
 import SmiskiGuide from "./SmiskiGuide";
+import MobileSite from "./MobileSite";
 
 // Port of design/Site.dc.html: nav, hero, the star reveal into Projects (a
 // bookshelf with a 3D book), Experiences (a flip grid) and the thank-you letter.
@@ -74,6 +75,15 @@ export default function SiteScene({ books, experiences }: Props) {
   const [tab, setTab] = useState<"featured" | "all">("featured");
   const [openIdx, setOpenIdx] = useState(-1);
   const [stage, setStage] = useState(0);
+  // Under 900px the phone layout takes over (see MobileSite.tsx).
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 899px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const track2Ref = useRef<HTMLDivElement>(null);
@@ -216,6 +226,8 @@ export default function SiteScene({ books, experiences }: Props) {
   const guideX = gpx + (gex - gpx) * ge;
   const guideY = gpy + (gey - gpy) * ge - Math.sin(Math.PI * ge) * 110 * sc;
   const pjX = -100 * t3;
+
+  if (isMobile) return <MobileSite books={books} experiences={experiences} />;
 
   return (
     <div className="site-scene" style={{ background: PAPER, color: INK, fontFamily: "Inter, system-ui, sans-serif" }}>
