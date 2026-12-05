@@ -68,9 +68,9 @@
 }
 .booth-slot {
   position: absolute;
-  left: 63px;
+  left: 35px;
   top: 42px;
-  width: 124px;
+  width: 180px;
   height: 560px;
   clip-path: inset(0 -90px -90px -90px);
 }
@@ -276,4 +276,13 @@
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.3em;
+}
+
+/* A printed photo: the same polaroid as the corkboard. */
+.print-polaroid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: none;
+  cursor: pointer;
 }

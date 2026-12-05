@@ -40,7 +40,6 @@ const GROUPS: { label: string; match: (k: string) => boolean; h: number; maxW: n
 const camel = (obj: Record<string, string>): Record<string, string> =>
   Object.fromEntries(Object.entries(obj).map(([k, v]) => [k.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), v]));
 
-const PRINT_FRAME: CSSProperties = { position: "absolute", left: 0, top: 0, width: 124, boxSizing: "border-box", padding: "7px 7px 18px", border: "none", background: "#151312", boxShadow: "3px 6px 8px rgba(0,0,0,.45)", cursor: "pointer" };
 
 export default function Board() {
   const [added, setAdded] = useState<Added[]>([]);
@@ -207,7 +206,7 @@ export default function Board() {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
     const [x, y] = randomSpot();
-    addAt({ kind: "print", src: printImg, w: 110 }, x, y);
+    addAt({ kind: "photo", src: printImg, w: 180 }, x, y);
     setPrintImg("");
     setStrip({ y: -102, rot: 0, drop: 0, tr: "none" });
   };
@@ -268,9 +267,10 @@ export default function Board() {
                     type="button"
                     onClick={pinPrint}
                     aria-label="Pin this print to the board"
-                    style={{ ...PRINT_FRAME, transformOrigin: "50% 0", transform: `translateY(${strip.y}%) rotate(${strip.rot}deg) translateY(${strip.drop}px)`, transition: strip.tr }}
+                    className="frame-photo print-polaroid"
+                    style={{ transformOrigin: "50% 0", transform: `translateY(${strip.y}%) rotate(${strip.rot}deg) translateY(${strip.drop}px)`, transition: strip.tr }}
                   >
-                    <img src={printImg} alt="Photo booth print" style={{ display: "block", width: 110, height: "auto" }} />
+                    <img src={printImg} alt="Photo booth print" draggable={false} />
                   </button>
                 )}
               </div>

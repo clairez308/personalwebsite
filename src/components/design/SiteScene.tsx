@@ -78,6 +78,7 @@ export default function SiteScene({ books, experiences }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const track2Ref = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
 
   // Measure the page: where the tracks start and how tall they are.
@@ -198,7 +199,7 @@ export default function SiteScene({ books, experiences }: Props) {
   const experienceItems = (tab === "featured" ? experiences.filter((e) => e.featured) : experiences);
 
   const goBoard = () => window.scrollTo({ top: (boardRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 64, behavior: "smooth" });
-  const goHi = () => window.scrollTo({ top: track2Top + range2 * 0.96, behavior: "smooth" });
+  const goHi = () => window.scrollTo({ top: (contactRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 64, behavior: "smooth" });
 
   const expX = 100 * (1 - t3);
   // Parallax: once the pinned scenes end, the experiences layer lags behind the page
@@ -444,57 +445,10 @@ export default function SiteScene({ books, experiences }: Props) {
         <Board />
       </div>
 
-      {/* PAGE 05: THANK YOU (ink spread → paper ball → letter) */}
-      <div ref={track2Ref} style={{ position: "relative", height: "480vh" }}>
-        <div style={{ position: "sticky", top: 64, height: "calc(100vh - 64px)", overflow: "hidden", backgroundColor: PAPER, backgroundImage: GRID, backgroundSize: "30px 30px" }}>
-          <p style={{ position: "absolute", left: 0, right: 0, top: "44%", margin: 0, textAlign: "center", fontFamily: "Caveat, cursive", fontSize: 34, color: COBALT, opacity: introOp }}>one last page ↓</p>
-          <svg width="100%" height="100%" viewBox="0 0 1440 836" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
-            <defs>
-              <filter id="cz-goo" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b" />
-                <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12" />
-              </filter>
-            </defs>
-            <g filter="url(#cz-goo)" fill={COBALT}>
-              {[[120, 760], [1330, 90], [700, 420], [380, 180], [1050, 700], [250, 450], [1200, 420], [600, 800], [900, 120], [60, 60], [1400, 800], [720, 40]].map(([x, y], i) => (
-                <circle key={i} cx={x} cy={y} r={inkR[i]} />
-              ))}
-            </g>
-          </svg>
-          <div style={{ position: "absolute", inset: 0, background: COBALT, opacity: inkFill }} />
-          <div style={{ position: "absolute", left: "50%", top: "50%", width: 1440, height: 836, transform: `translate(-50%, -50%) scale(${sc})` }}>
-            <div style={{ position: "absolute", inset: 0, opacity: pageOp }}>
-              <div style={{ position: "absolute", left: 64, right: 64, top: 22, display: "flex", justifyContent: "space-between", paddingBottom: 8, borderBottom: "1.5px solid rgba(246,240,228,.6)", fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: ".3em", color: PAPER }}>
-                <span>THE PORTFOLIO ISSUE · CLAIRE ZHANG</span>
-              </div>
-              <h2 style={{ position: "absolute", left: 0, right: 0, top: 52, margin: 0, textAlign: "center", fontFamily: "Fraunces, Georgia, serif", fontWeight: 600, fontStyle: "italic", fontSize: 64, color: PAPER, textShadow: `5px 5px 0 ${INK}` }}>thanks for reading</h2>
-            </div>
-            {/* paper ball */}
-            <div style={{ position: "absolute", left: 620, top: 360, width: 200, height: 200, transform: `translateY(${ballY}px) rotate(${ballRot}deg) scale(${ballS})`, opacity: Number(ballOp), filter: "drop-shadow(8px 12px 0 rgba(20,20,40,.35))" }}>
-              <div style={{ width: "100%", height: "100%", background: "url(/site-art/textures/crumpled-grid-paper.jpg) center / 340px auto", clipPath: "polygon(50% 2%, 66% 6%, 80% 12%, 92% 26%, 97% 44%, 95% 60%, 90% 76%, 78% 88%, 62% 96%, 46% 98%, 30% 93%, 16% 83%, 6% 68%, 3% 50%, 7% 32%, 17% 17%, 32% 7%)", boxShadow: "inset -18px -22px 40px rgba(43,36,32,.35), inset 14px 12px 30px rgba(255,255,255,.4)" }} />
-            </div>
-            {/* letter */}
-            <div style={{ position: "absolute", left: 430, top: 150, width: 580, height: 640, transform: `rotate(${letRot}deg) scale(${letS})`, opacity: Number(letOp), clipPath: letClip }}>
-              <div style={{ position: "absolute", inset: 0, boxSizing: "border-box", padding: "46px 52px 40px 74px", background: `${PAPER_LIGHT} url(/site-art/textures/crumpled-grid-paper.jpg) center / cover`, color: INK, fontFamily: "Caveat, cursive", fontSize: 26, lineHeight: "34px", boxShadow: "12px 14px 0 rgba(20,20,40,.35)" }}>
-                <p style={{ margin: 0 }}>Hi there,</p>
-                <p style={{ margin: "34px 0 0" }}>Thank you for flipping through this little issue of me. The books on the shelf, the photos on the board and the places I&apos;ve been are all pieces of how I like to work: curious, hands-on, and always making something.</p>
-                <p style={{ margin: "34px 0 0" }}>I&apos;m a CS student at UBC who wants to build products people genuinely love using. If anything here sparked an idea, a question or a coffee chat, I&apos;d love to hear from you.</p>
-                <p style={{ margin: "34px 0 0" }}>See you soon,</p>
-                <p style={{ margin: 0, fontSize: 46, color: COBALT }}>Claire ★</p>
-                <div style={{ position: "absolute", left: 74, right: 52, bottom: 32, display: "flex", gap: 10, flexWrap: "wrap", fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 700, lineHeight: 1 }}>
-                  <a href="mailto:clairezhang838@gmail.com" className="letter-link solid">email me</a>
-                  <a href="https://www.linkedin.com/in/claire-zhang-985410301/" target="_blank" rel="noopener" className="letter-link">LinkedIn ↗</a>
-                  <a href="/Claire_Zhang_Resume.pdf" target="_blank" rel="noopener" className="letter-link">résumé ↗</a>
-                </div>
-              </div>
-              <img src="/site-art/stickers/w-yellow-dots.png" alt="" style={{ position: "absolute", left: 215, top: -22, width: 150, height: "auto", transform: "rotate(-3deg)" }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* PAGE 06: THE END: credits, games and footer */}
-      <Contact />
+      <div ref={contactRef}>
+        <Contact />
+      </div>
     </div>
   );
 }
