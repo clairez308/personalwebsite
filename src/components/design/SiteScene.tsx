@@ -73,6 +73,10 @@ export default function SiteScene({ books, experiences }: Props) {
   const [viewport, setViewport] = useState({ W: 1440, H: 836 });
   const [trackTop, setTrackTop] = useState(0);
   const [trackH, setTrackH] = useState(1);
+  // How far the experience list is taller than its frame, in design px.
+  const [gridOver, setGridOver] = useState(0);
+  const gridOuterRef = useRef<HTMLDivElement>(null);
+  const gridInnerRef = useRef<HTMLDivElement>(null);
   const [track2Top, setTrack2Top] = useState(0);
   const [track2H, setTrack2H] = useState(1);
   const [tab, setTab] = useState<"featured" | "all">("featured");
@@ -109,6 +113,9 @@ export default function SiteScene({ books, experiences }: Props) {
         setTrack2Top(r.top + y);
         setTrack2H(track2Ref.current.offsetHeight);
       }
+      if (gridOuterRef.current && gridInnerRef.current) {
+        setGridOver(Math.max(0, gridInnerRef.current.offsetHeight - gridOuterRef.current.offsetHeight));
+      }
       setScrollTop(y);
     };
     measure();
@@ -125,7 +132,7 @@ export default function SiteScene({ books, experiences }: Props) {
 
   const { W, H } = viewport;
   const sc = Math.min(W / 1440, H / 836);
-  const range = Math.max(1, trackH - H);
+  const range = Math.max(1, trackH - gridOver * sc - H);
   const range2 = Math.max(1, track2H - H);
   const p = clamp((scrollTop - trackTop) / range);
   const q = clamp((scrollTop - track2Top) / range2);
@@ -215,9 +222,11 @@ export default function SiteScene({ books, experiences }: Props) {
   const goHi = () => window.scrollTo({ top: (contactRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 64, behavior: "smooth" });
 
   const expX = 100 * (1 - t3);
+  // After the experiences slide in, the list scrolls up through the frame with the page.
+  const listShift = Math.max(0, Math.min(gridOver * sc, scrollTop - (trackTop + range * 0.9))) / sc;
   // Parallax: once the pinned scenes end, the experiences layer lags behind the page
   // (40% of the scroll), while the board after it moves at full speed and covers it.
-  const lag = Math.max(0, scrollTop - (trackTop + range)) * 0.4;
+  const lag = Math.max(0, scrollTop - (trackTop + trackH - H)) * 0.4;
 
   // The Smiski guide: by the projects shelf, then it glides to the top left of
   // the experiences page as the scroll moves between them.
@@ -249,7 +258,7 @@ export default function SiteScene({ books, experiences }: Props) {
       </nav>
 
       {/* Pinned track: hero → star → shelf → experience */}
-      <div ref={trackRef} style={{ position: "relative", height: "760vh" }}>
+      <div ref={trackRef} style={{ position: "relative", height: `calc(760vh + ${Math.ceil(gridOver * sc)}px)` }}>
         <div style={{ position: "sticky", top: 64, height: "calc(100vh - 64px)", overflow: "hidden", background: PAPER, transform: `translateY(${lag.toFixed(1)}px)` }}>
           {/* PAGE 01: HERO */}
           <div style={{ position: "absolute", inset: 0, backgroundColor: PAPER, backgroundImage: GRID, backgroundSize: "30px 30px", opacity: t1 >= 1 ? 0 : 1 }}>
@@ -420,15 +429,16 @@ export default function SiteScene({ books, experiences }: Props) {
                 <h2 className="section-title big">Places <em>I&apos;ve been</em></h2>
                 <p style={{ margin: "10px 0 0", fontSize: 16 }}>Check out my work, experiences, & communities I've been a part of! Hover to discover more. </p>
               </div>
-              <div role="tablist" aria-label="Filter experiences" style={{ position: "absolute", left: 150, top: 238, display: "flex", gap: 10 }}>
+              <div role="tablist" aria-label="Filter experiences" style={{ position: "absolute", left: 150, top: 226, display: "flex", gap: 10 }}>
                 {([["featured", "Featured"], ["all", "All"]] as const).map(([id, label]) => {
                   const on = tab === id;
                   return (
-                    <button key={id} type="button" role="tab" aria-selected={on} onClick={() => setTab(id)} style={{ padding: "9px 26px 11px", border: `2px solid ${INK}`, borderBottom: "none", borderRadius: "16px 16px 0 0", background: on ? INK : PAPER_LIGHT, color: on ? PAPER : INK, fontFamily: "Fraunces, Georgia, serif", fontSize: 19, cursor: "pointer" }}>{label}</button>
+                    <button key={id} type="button" role="tab" aria-selected={on} onClick={() => { setTab(id); window.setTimeout(() => window.dispatchEvent(new Event("scroll")), 0); }} style={{ padding: "9px 26px 11px", border: `2px solid ${INK}`, borderBottom: "none", borderRadius: "16px 16px 0 0", background: on ? INK : PAPER_LIGHT, color: on ? PAPER : INK, fontFamily: "Fraunces, Georgia, serif", fontSize: 19, cursor: "pointer" }}>{label}</button>
                   );
                 })}
               </div>
-              <div style={{ position: "absolute", left: 120, right: 64, top: 262, bottom: 24, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
+              <div ref={gridOuterRef} style={{ position: "absolute", left: 120, right: 64, top: 296, bottom: 24, overflow: "hidden" }}>
+              <div ref={gridInnerRef} style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent", transform: `translateY(${-listShift}px)` }}>
                 {experienceItems.map((it) => (
                   <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 14px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
                     <div className="ex-flip" style={{ height: 176 }}>
@@ -450,6 +460,7 @@ export default function SiteScene({ books, experiences }: Props) {
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           </div>
