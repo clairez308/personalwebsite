@@ -221,10 +221,10 @@ export default function SiteScene({ books, experiences }: Props) {
 
   // The Smiski guide: by the projects shelf, then it glides to the top left of
   // the experiences page as the scroll moves between them.
-  const guideSize = 130 * sc;
+  const guideSize = 110 * sc;
   const toPx = (sx: number, sy: number): [number, number] => [W / 2 + (sx - 720) * sc, H / 2 + (sy - 418) * sc];
   const [gpx, gpy] = toPx(1440 - 26 - 130, 836 - 14 - 130);
-  const [gex, gey] = toPx(-30, 150);
+  const [gex, gey] = toPx(-40, 300);
   const ge = ease(t3);
   const guideX = gpx + (gex - gpx) * ge;
   const guideY = gpy + (gey - gpy) * ge - Math.sin(Math.PI * ge) * 110 * sc;
@@ -428,7 +428,7 @@ export default function SiteScene({ books, experiences }: Props) {
                   );
                 })}
               </div>
-              <div style={{ position: "absolute", left: 64, right: 64, top: 262, bottom: 24, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
+              <div style={{ position: "absolute", left: 120, right: 64, top: 262, bottom: 24, overflowY: "auto", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: `2px solid ${INK}`, borderLeft: `2px solid ${INK}`, background: "transparent" }}>
                 {experienceItems.map((it) => (
                   <div key={it.org + it.role} className="ex-card" tabIndex={0} style={{ boxSizing: "border-box", padding: "16px 14px", borderRight: `2px solid ${INK}`, borderBottom: `2px solid ${INK}`, display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>
                     <div className="ex-flip" style={{ height: 176 }}>
