@@ -319,14 +319,22 @@ export default function Board() {
               onPointerUp={onBoardUp}
               onPointerCancel={onBoardUp}
             >
-              {STATIC.map((it, i) => (
-                <div
-                  key={i}
-                  className="cb-item"
-                  style={{ ...camel(it.style), cursor: "grab", userSelect: "none", touchAction: "none" } as CSSProperties}
-                  dangerouslySetInnerHTML={{ __html: it.html }}
-                />
-              ))}
+              {STATIC.map((it, i) => {
+                // The saved move and scale: the drag and resize handlers read them back.
+                const [tx, ty] = (it.style.translate ?? "0px 0px").split(" ").map((v) => parseFloat(v) || 0);
+                const sc = it.style.scale ?? "1";
+                return (
+                  <div
+                    key={i}
+                    className="cb-item"
+                    data-tx={tx}
+                    data-ty={ty}
+                    data-sc={sc}
+                    style={{ ...camel(it.style), cursor: "grab", userSelect: "none", touchAction: "none" } as CSSProperties}
+                    dangerouslySetInnerHTML={{ __html: it.html }}
+                  />
+                );
+              })}
               {added.map((it) => (
                 <div
                   key={it.id}
