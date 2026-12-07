@@ -24,6 +24,16 @@
   bullets: []
   logo: /assets/logos/cibc.png
 
+- id: ubc-med-it-worklearn-analyst
+  org: "UBC Medicine"
+  role: "IT/AV Analyst Worklearn"
+  dates: "2026.09–2026.12"
+  featured: true
+  category: work
+  summary: "Rebuilt the PULSE app in Oracle APEX, used by 8 students and 5 techs, learning APEX along the way."
+  bullets: []
+  logo: /assets/logos/ubc-medicine.png
+
 - id: ubc-pmc-vp-events
   org: "UBC Product Management Club"
   role: "VP Events"
